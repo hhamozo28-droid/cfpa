@@ -2,6 +2,7 @@
 data/db.json
 data/db.backup.json
 data/db.backup.*.json
+data/db.demo*.json
 data/backups/
 
 # ملف المكتبة المشتق من استخراج ملفات البرامج (قابل لإعادة التوليد)
