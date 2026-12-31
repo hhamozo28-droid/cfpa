@@ -1154,64 +1154,97 @@ function registresHTML() {
     </div>` + entityHTML('registreEntries', { filterFn: r => r.registreCode === selRegister, footer: `<p class="muted small" style="margin-top:10px">زر الإضافة التالي يفتح النموذج بهذا السجل مسبقاً (${esc(selRegister)}).</p>` });
 }
 
-let docState = { q: '', group: '', aud: '', stagiaireId: '', formateurId: '', sectionId: '', semestre: 'السداسي 1' };
-/* فصل الوثائق: اللسان النشط هو المرجع — يُعرض ما يخصّه + المشتركة، ويُخفى ما يخصّ الأطراف الأخرى.
- * اللسان «الكل» (aud = '') يعرض الأقسام الأربعة كاملة، وتبقى الاختيارات في الأعلى
- * (متربص/مكوّن/فرع) محفوظة لتعبئة الوثائق عند الطباعة. */
+/* ---------- صفحة الوثائق: تدفّق «المستهدف أولاً» ----------
+ * ① يُختار المستهدف: فرع / مكوّن / متربص / تخصص.
+ * ② يُختار سجله من القائمة (يوفّر بيانات التعبئة الآلية عند الطباعة).
+ * ③ ثم تظهر فقط الوثائق والنماذج المرتبطة بذلك المستهدف، مرتّبة:
+ *    أولاً: المرتبطة بالهدف مباشرة (تُعبأ آلياً) — ثانياً: باقي وثائق الهدف —
+ *    ثالثاً: الوثائق المشتركة والعامة. */
+const DOC_TARGETS = {
+  section: { icon: '📋', label: 'فرع', label2: 'الفرع', coll: 'sections', aud: 'section', ph: 'اختر الفرع…' },
+  formateur: { icon: '👨‍🏫', label: 'مكوّن', label2: 'المكوّن', coll: 'formateurs', aud: 'formateur', ph: 'اختر الأستاذ/المكوّن…' },
+  stagiaire: { icon: '🎓', label: 'متربص', label2: 'المتربص', coll: 'stagiaires', aud: 'stagiaire', ph: 'اختر المتربص…' },
+  specialty: { icon: '📘', label: 'تخصص', label2: 'التخصص', coll: 'specialtyPrograms', aud: '', ph: 'اختر التخصص/البرنامج…' }
+};
+/* وثائق البرنامج/المواد (البرنامج الشكلي، متابعة التطبيق، استمارات المواد…)
+ * تُعرض مع مستهدف «تخصص» بجانب الوثائق المشتركة */
+const PROG_RE = /برنامج|مادة|مواد|تقييم/;
+let docState = { target: '', id: '', q: '', group: '', semestre: 'السداسي 1',
+  stagiaireId: '', formateurId: '', sectionId: '', specialtyId: '' };
+/* الوثائق المرئية: لا شيء قبل اختيار نوع المستهدف؛ بعده وثائق نوعه + المشتركة
+ * (وللتخصص: وثائق البرنامج/المواد + المشتركة). */
 function docAudVisible(f) {
+  if (!DOC_TARGETS[docState.target]) return false;
   const a = f.aud || 'general';
-  if (!docState.aud) return true;
-  if (docState.aud === 'general') return a === 'general';
-  return a === docState.aud || a === 'general';
+  if (docState.target === 'specialty') return a === 'general' || PROG_RE.test(f.title);
+  return a === DOC_TARGETS[docState.target].aud || a === 'general';
 }
-function audCounts() {
-  const c = { stagiaire: 0, formateur: 0, section: 0, general: 0 };
-  CAT.forms.forEach(f => { c[f.aud] = (c[f.aud] || 0) + 1; });
-  return c;
+/* درجة الترتيب داخل الصفحة: 0 مرتبطة بالهدف · 1 باقي وثائق الهدف · 2 مشتركة */
+function docRank(f) {
+  const a = f.aud || 'general';
+  if (docState.target === 'specialty') return PROG_RE.test(f.title) ? (f.linked ? 0 : 1) : 2;
+  if (a !== DOC_TARGETS[docState.target].aud) return 2;
+  return f.linked ? 0 : 1;
+}
+/* عدد الوثائق التي ستظهر عند اختيار كل نوع مستهدف (لأزرار الخطوة ①) */
+function targetCount(key) {
+  return CAT.forms.filter(f => {
+    const a = f.aud || 'general';
+    return key === 'specialty' ? (a === 'general' || PROG_RE.test(f.title)) : (a === DOC_TARGETS[key].aud || a === 'general');
+  }).length;
 }
 function documentsHTML() {
+  const t = DOC_TARGETS[docState.target];
   const groups = [...new Set(CAT.forms.map(f => f.group))];
-  const counts = audCounts();
   const forms = CAT.forms.filter(f => docAudVisible(f) && (!docState.group || f.group === docState.group) && (!docState.q || (f.code + ' ' + f.title).toLowerCase().includes(docState.q.toLowerCase())));
-  const opt = (coll, label) => `<option value="">— بدون اختيار —</option>` + (DB[coll] || []).map(x => `<option value="${x.id}">${esc(sourceLabel(coll, x))}</option>`).join('');
-  const audChip = (val, label) => `<button class="chip ${docState.aud === val ? 'active' : ''}" data-doc-aud="${val}" type="button">${label}</button>`;
-  let hint = '';
-  const chosen = [docState.stagiaireId && 'stagiaire', docState.formateurId && 'formateur', docState.sectionId && 'section'].filter(Boolean);
-  const labOf = k => (CAT.audLabels[k] || '').replace(/^\S+\s/, '');
-  if (chosen.length > 1) {
-    hint = `<div class="notice">اخترت ${chosen.map(labOf).join(' + ')} معاً — اللسان النشط «${esc(docState.aud ? CAT.audLabels[docState.aud] : 'الكل')}» يحدّد ما يظهر الآن، والاختيارات تُستعمل لتعبئة الوثائق عند الطباعة. استعمل ألسنة التصنيف أعلاه للفصل.</div>`;
-  } else if (chosen.length === 1) {
-    const k = chosen[0];
-    const who = k === 'stagiaire' ? byId('stagiaires', docState.stagiaireId)
-      : k === 'formateur' ? byId('formateurs', docState.formateurId)
-      : byId('sections', docState.sectionId);
-    const icon = k === 'stagiaire' ? '🎓' : k === 'formateur' ? '👨‍🏫' : '📋';
-    const activeLab = docState.aud ? CAT.audLabels[docState.aud] : 'الكل (كل الأقسام)';
-    hint = `<div class="notice info">${icon} اخترت ${labOf(k)}: <strong>${esc(who ? sourceLabel(k === 'stagiaire' ? 'stagiaires' : k === 'formateur' ? 'formateurs' : 'sections', who) : '')}</strong> — الاختيار يُستعمل لتعبئة الوثائق عند الطباعة، واللسان النشط «${esc(activeLab)}» يحدّد ما يظهر من الأقسام. ${docState.aud && docState.aud !== k ? `فعّل لسان «${esc(CAT.audLabels[k] || '')}» لعرض وثائق ${labOf(k)} وحدها.` : ''}</div>`;
+  const opt = (coll, ph) => `<option value="">${esc(ph)}</option>` + (DB[coll] || []).map(x => `<option value="${x.id}">${esc(sourceLabel(coll, x))}</option>`).join('');
+  const targetChip = (key, d) => `<button class="chip ${docState.target === key ? 'active' : ''}" data-doc-target="${key}" type="button">${d.icon} ${d.label} (${targetCount(key)})</button>`;
+  /* الخطوة ① — نوع المستهدف ثم سجله */
+  const step1 = `<div class="card">
+    <h3 style="margin-bottom:10px">① اختر المستهدف</h3>
+    <div class="tabs" role="tablist" aria-label="نوع المستهدف: فرع أو مكوّن أو متربص أو تخصص">
+      ${Object.entries(DOC_TARGETS).map(([k, d]) => targetChip(k, d)).join('')}
+    </div>
+    ${t ? `<div class="toolbar" style="margin:12px 0 0">
+      <label class="lab" style="margin:0">${t.icon} ${t.label} <select id="docTarget">${opt(t.coll, t.ph)}</select></label>
+      <span class="muted small">اختر سجلاً محدّداً ليُستعمل في التعبئة الآلية للوثائق عند الطباعة.</span>
+    </div>` : `<p class="muted" style="margin-top:10px">يتم اختيار المستهدف أولاً: <strong>فرع · مكوّن · متربص · تخصص</strong> — ثم تظهر فقط الوثائق والنماذج المرتبطة به.</p>`}
+  </div>`;
+  if (!t) {
+    return pageHead('الوثائق والنماذج D-01…D-63', `تدفّق «المستهدف أولاً»: اختر (فرع / مكوّن / متربص / تخصص) ← ثم الوثيقة أو النموذج المرتبط به، مرتّبة: المرتبطة بالهدف أولاً، ثم وثائق الهدف، ثم المشتركة. كتالوج 67 نموذجاً (D-01…D-63 + P-01…P-04). ترقيم موحد من الملحق (أ) — ملاحظة انحراف الملحق (د) في README.`) + step1;
   }
-  /* ترتيب الأقسام حسب اللسان النشط؛ وعند «الكل» يُعرض ترتيبها الكامل */
-  const effAud = docState.aud;
-  const sectionDefs =
-    effAud === 'formateur' ? [
-      { aud: 'formateur', title: '👨‍🏫 وثائق الأستاذ (المكوّن)' },
-      { aud: 'general', title: '🏫 وثائق مشتركة' }
-    ] :
-    effAud === 'stagiaire' ? [
-      { aud: 'stagiaire', title: '🎓 وثائق المتربص' },
-      { aud: 'general', title: '🏫 وثائق مشتركة' }
-    ] :
-    effAud === 'section' ? [
-      { aud: 'section', title: '📋 وثائق الفرع' },
-      { aud: 'general', title: '🏫 وثائق مشتركة' }
-    ] :
-    effAud === 'general' ? [
-      { aud: 'general', title: '🏫 الوثائق المشتركة والعامة' }
-    ] : [
-      { aud: 'stagiaire', title: '🎓 تسيير المتربص' },
-      { aud: 'formateur', title: '👨‍🏫 تسيير المكوّن' },
-      { aud: 'section', title: '📋 تسيير الفرع' },
-      { aud: 'general', title: '🏫 وثائق مشتركة وعامة' }
-    ];
+  /* الخطوة ② — بطاقة سجل المستهدف المختار (مصدر البيانات للتعبئة الآلية) */
+  const rec = docState.id ? byId(t.coll, docState.id) : null;
+  const rows = [];
+  const kv = (k, v) => { if (v) rows.push(`<span class="small"><span class="muted">${esc(k)}:</span> <strong>${v}</strong></span>`); };
+  if (rec) {
+    if (docState.target === 'section') {
+      kv('الرمز', esc(rec.code || ''));
+      kv('الاختصاص', esc(rec.specialite || ''));
+      kv('السعة القصوى', rec.capaciteMax ? esc(String(rec.capaciteMax)) : '');
+      kv('عدد المتربصين', String(DB.stagiaires.filter(x => x.sectionId === rec.id).length));
+    } else if (docState.target === 'stagiaire') {
+      kv('رقم التسجيل', esc(rec.numeroInscription || ''));
+      kv('الاسم واللقب', esc(fullName(rec)));
+      kv('الوضعية', esc(rec.statut || ''));
+      kv('الفرع', esc(nameOf('sections', rec.sectionId)));
+    } else if (docState.target === 'formateur') {
+      kv('الاسم واللقب', esc(fullName(rec)));
+      kv('التخصص', esc(rec.specialite || ''));
+      kv('عدد الحصص المسجّلة', String(DB.seances.filter(x => x.formateurId === rec.id).length));
+    } else {
+      kv('رمز التخصص', esc(rec.codeSpecialite || ''));
+      kv('المستوى', esc(rec.niveau || ''));
+      kv('المدة', rec.dureeMois ? rec.dureeMois + ' شهراً' : '');
+      kv('الفروع المطابقة', String(DB.sections.filter(s => (s.specialite || '').trim() === (rec.specialite || '').trim()).length));
+    }
+  }
+  const step2 = rec ? `<div class="card">
+    <h3 style="margin-bottom:10px">② المستهدف: ${t.icon} ${esc(t.label)}</h3>
+    <div class="notice info">${t.icon} <strong>${esc(sourceLabel(t.coll, rec))}</strong> — الوثائق أدناه مرتبطة بهذا الهدف، وبياناته تُستعمل في تعبئتها آلياً.</div>
+    ${rows.length ? `<div class="toolbar" style="margin-bottom:0">${rows.join('')}</div>` : ''}
+    ${docState.target === 'specialty' && rec.programmeFile ? `<div class="toolbar" style="margin:10px 0 0"><button class="btn btn-sm" data-program-download="${rec.id}" type="button">⬇ تنزيل ملف البرنامج</button> <button class="btn btn-sm btn-ghost" data-program-view="${rec.id}" type="button">عرض الملف</button></div>` : ''}
+  </div>` : `<div class="card"><div class="notice">الخطوة ②: اختر ${t.icon} <strong>${esc(t.label)}</strong> من القائمة أعلاه — السجل المحدّد يوفّر البيانات اللازمة للطباعة المعبأة.</div></div>`;
   const cardHTML = f => `<div class="doc-card" data-aud="${esc(f.aud)}">
       <span class="code">${esc(f.code)} — الفصل ${f.ch}</span>
       <span class="ttl">${esc(f.title)}</span>
@@ -1220,31 +1253,27 @@ function documentsHTML() {
         ${f.linked ? `<button class="btn btn-sm btn-primary" data-doc-print="${esc(f.code)}" type="button">طباعة معبأ</button>` : ''}
         <button class="btn btn-sm" data-doc-blank="${esc(f.code)}" type="button">نموذج فارغ</button>
       </div></div>`;
-  const sectionsHTML = sectionDefs.map(sd => {
-    const list = forms.filter(f => f.aud === sd.aud);
+  /* الخطوة ③ — ترتيب العناصر: المرتبطة بالهدف أولاً، ثم وثائق الهدف، ثم المشتركة */
+  const rankTitles = docState.target === 'specialty'
+    ? ['📎 وثائق البرنامج المرتبطة (تعبئة آلية)', '📝 وثائق البرنامج والمواد', '🏫 وثائق مشتركة وعامة']
+    : [`📎 وثائق ${t.label2} المرتبطة (تعبئة آلية)`, `📝 باقي وثائق ${t.label2} (نماذج فارغة)`, '🏫 وثائق مشتركة وعامة'];
+  const sectionsHTML = [0, 1, 2].map(r => {
+    const list = forms.filter(f => docRank(f) === r);
     if (!list.length) return '';
-    return `<div class="card"><h3 style="margin-bottom:12px">${esc(sd.title)} <span class="muted">(${list.length} نموذجاً)</span></h3><div class="doc-grid">${list.map(cardHTML).join('')}</div></div>`;
+    return `<div class="card"><h3 style="margin-bottom:12px">${esc(rankTitles[r])} <span class="muted">(${list.length} نموذجاً)</span></h3><div class="doc-grid">${list.map(cardHTML).join('')}</div></div>`;
   }).join('');
-  return pageHead('الوثائق والنماذج D-01…D-63', `مفصولة حسب التسيير في أربعة أقسام: وثائق المتربص (${counts.stagiaire})، وثائق المكوّن (${counts.formateur})، وثائق الفرع (${counts.section})، والوثائق المشتركة والعامة (${counts.general}). اختيار متربص أو مكوّن أو فرع من الأعلى يُخفي أوصاف الأطراف الأخرى تلقائياً. ترقيم موحد من الملحق (أ) — ملاحظة انحراف الملحق (د) في README.`) +
-    `<div class="card"><div class="toolbar">
+  const step3 = `<div class="card">
+    <h3 style="margin-bottom:10px">③ الوثائق المرتبطة بالهدف</h3>
+    <div class="toolbar">
       <input type="search" id="docSearch" placeholder="بحث برقم النموذج أو الاسم…" value="${esc(docState.q)}" aria-label="بحث في النماذج">
-      <label class="lab" style="margin:0">متربص <select id="docStag">${opt('stagiaires')}</select></label>
-      <label class="lab" style="margin:0">مكوّن <select id="docEns">${opt('formateurs')}</select></label>
-      <label class="lab" style="margin:0">فرع <select id="docSec">${opt('sections')}</select></label>
       <label class="lab" style="margin:0">السداسي <select id="docSem">${SEMESTRES.map(s => `<option ${s === docState.semestre ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-    </div>
-    <div class="tabs" style="margin-bottom:8px" role="tablist" aria-label="الفصل بين وثائق المتربص والمكوّن والفرع">
-      <span class="muted small" style="align-self:center;font-weight:700">الفصل بين:</span>
-      ${audChip('', 'الكل (' + CAT.forms.length + ')')}
-      ${audChip('stagiaire', '🎓 تسيير المتربص (' + counts.stagiaire + ')')}
-      ${audChip('formateur', '👨‍🏫 تسيير المكوّن (' + counts.formateur + ')')}
-      ${audChip('section', '📋 تسيير الفرع (' + counts.section + ')')}
-      ${audChip('general', '🏫 مشتركة وعامة (' + counts.general + ')')}
+      <span class="muted small">الترتيب: المرتبطة بالهدف ← باقي وثائق الهدف ← المشتركة (وداخل كل مجموعة ترتيب الأقسام D-01…D-63).</span>
     </div>
     <div class="tabs" style="margin-bottom:4px"><button class="chip ${!docState.group ? 'active' : ''}" data-doc-group="" type="button">كل المجموعات</button>
-    ${groups.map(g => `<button class="chip ${docState.group === g ? 'active' : ''}" data-doc-group="${esc(g)}" type="button">${esc(g)}</button>`).join('')}</div></div>
-    ${hint}
-    ${sectionsHTML || '<p class="muted">لا نماذج في هذا التصنيف مع البحث/المجموعة الحاليين. جرّب لسان «الكل» أو امسح البحث.</p>'}`;
+    ${groups.map(g => `<button class="chip ${docState.group === g ? 'active' : ''}" data-doc-group="${esc(g)}" type="button">${esc(g)}</button>`).join('')}</div></div>`;
+  return pageHead('الوثائق والنماذج D-01…D-63', `تدفّق «المستهدف أولاً»: اختر (فرع / مكوّن / متربص / تخصص) ← ثم الوثيقة أو النموذج المرتبط به، مرتّبة: المرتبطة بالهدف أولاً، ثم وثائق الهدف، ثم المشتركة. كتالوج 67 نموذجاً (D-01…D-63 + P-01…P-04). ترقيم موحد من الملحق (أ) — ملاحظة انحراف الملحق (د) في README.`) +
+    step1 + step2 + step3 +
+    (sectionsHTML || '<div class="card"><p class="muted">لا نماذج مطابقة مع البحث/المجموعة الحاليين — جرّب مسح البحث أو «كل المجموعات».</p></div>');
 }
 function printLinked(form) {
   const d = DB;
@@ -1325,10 +1354,11 @@ function settingsHTML() {
       </div><p style="margin-top:14px"><button class="btn btn-primary" type="submit">حفظ الإعدادات</button></p></form></div>
     <div>
       <div class="card"><h3>النسخ الاحتياطي والاستيراد</h3>
-        <p class="muted">يُحفظ العمل تلقائياً في <code>data/db.json</code> مع نسخة احتياطية مدوّرة <code>data/db.backup.json</code> عند كل حفظ.</p>
+        <p class="muted">يُحفظ العمل تلقائياً في <code>data/db.json</code> مع نسخة احتياطية <code>data/db.backup.json</code> عند كل حفظ، وتُدوَّر آخر 10 نسخ في <code>data/backups/</code> كي لا تُدمَّر بحفظين متتاليين.</p>
         <p><a class="btn btn-primary" href="/api/export" download>⬇ تنزيل نسخة احتياطية JSON</a></p>
         <label class="lab" for="importFile">استيراد نسخة احتياطية (تستبدل كل البيانات الحالية)</label>
         <input type="file" id="importFile" accept=".json,application/json">
+        <div id="backupList" style="margin-top:12px"><span class="muted small">جارٍ تحميل النسخ المدوّرة…</span></div>
         <p class="small muted" style="margin-top:10px">محتويات القاعدة الحالية: ${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(' — ')}</p></div>
       <div class="card"><h3>بيانات تجريبية ومنطقة الخطر</h3>
         <p><button class="btn" id="demoBtn2" type="button">تحميل بيانات تجريبية (3 مكونين، فرعان، 10 متربصين، نقاط…)</button></p>
@@ -1422,24 +1452,39 @@ function bindDeliberation() {
 function bindDocuments() {
   const q = $('#docSearch');
   if (q) q.addEventListener('input', e => { docState.q = e.target.value; const p = e.target.selectionStart; route(false, true); const n = $('#docSearch'); if (n) { n.focus(); n.setSelectionRange(p, p); } });
-  const map = [['#docStag', 'stagiaireId', 'stagiaire'], ['#docEns', 'formateurId', 'formateur'], ['#docSec', 'sectionId', 'section']];
-  map.forEach(([sel, key, aud]) => {
-    const el = $(sel); if (!el) return;
-    el.value = docState[key] || '';
-    el.addEventListener('change', e => {
-      docState[key] = e.target.value;
-      if (aud) {
-        // اختيار طرف (متربص/مكوّن/فرع) يفعّل لسانه؛ وعند إزالة طرف يعود اللسان
-        // إلى الطرف المتبقي وحده، وإلى «الكل» إن لم يبقَ أحد.
-        if (e.target.value) docState.aud = aud;
-        else docState.aud = docState.stagiaireId ? 'stagiaire' : docState.formateurId ? 'formateur' : docState.sectionId ? 'section' : '';
-      }
+  const tgt = $('#docTarget');
+  if (tgt) {
+    tgt.value = docState.id || '';
+    tgt.addEventListener('change', e => {
+      docState.id = e.target.value;
+      // مزامنة معرّفات التعبئة الآلية حسب نوع المستهدف (يقرأها printLinked)
+      docState.stagiaireId = docState.target === 'stagiaire' ? docState.id : '';
+      docState.formateurId = docState.target === 'formateur' ? docState.id : '';
+      docState.sectionId = docState.target === 'section' ? docState.id : '';
+      docState.specialtyId = docState.target === 'specialty' ? docState.id : '';
       route(false);
     });
-  });
-  const sem = $('#docSem'); if (sem) sem.addEventListener('change', e => { docState.semestre = e.target.value; });
+  }
+  const sem = $('#docSem'); if (sem) sem.addEventListener('change', e => { docState.semestre = e.target.value; route(false); });
 }
 function bindSettings() {
+  /* قائمة النسخ المدوّرة + استعادة بنقرة واحدة */
+  const listBox = $('#backupList');
+  if (listBox) {
+    api('/api/backups').then(({ items }) => {
+      const box = $('#backupList'); if (!box) return;
+      if (!items || !items.length) { box.innerHTML = '<span class="muted small">لا نسخ مدوّرة بعد — تُنشأ تلقائياً مع كل حفظ (تُحتفظ بآخر 10).</span>'; return; }
+      box.innerHTML = `<span class="muted small">النسخ المدوّرة (${items.length} من 10 — الأحدث أولاً):</span><ul style="margin:6px 0 0;padding-inline-start:18px">` +
+        items.map(it => `<li class="small">${esc(it.file.replace(/^db\.|\.json$/g, ''))} — ${Math.round(it.size / 1024)} KB <button class="btn btn-sm" data-restore-backup="${esc(it.file)}" type="button">استعادة</button></li>`).join('') + '</ul>';
+    }).catch(() => { const box = $('#backupList'); if (box) box.innerHTML = '<span class="muted small">تعذّر جلب قائمة النسخ.</span>'; });
+    listBox.addEventListener('click', async e => {
+      const b = e.target.closest('[data-restore-backup]');
+      if (!b) return;
+      if (!confirm('استعادة هذه النسخة؟ ستُستبدل كل البيانات الحالية — والحالة الحالية تُدوَّر أولاً ضمن النسخ المدوّرة فلا تضيع.')) return;
+      try { await api('/api/restore', { method: 'POST', body: JSON.stringify({ file: b.dataset.restoreBackup }) }); await loadState(); toast('تمت استعادة النسخة الاحتياطية', 'ok'); route(false); }
+      catch (err) { toast(err.message, 'err'); }
+    });
+  }
   const form = $('#settingsForm');
   if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -1552,8 +1597,17 @@ document.addEventListener('click', async e => {
   if (dPrint) { const f = CAT.forms.find(x => x.code === dPrint.dataset.docPrint); printLinked(f); return; }
   const dGroup = e.target.closest('[data-doc-group]');
   if (dGroup) { docState.group = dGroup.dataset.docGroup; route(false); return; }
-  const dAud = e.target.closest('[data-doc-aud]');
-  if (dAud) { docState.aud = dAud.dataset.docAud; route(false); return; }
+  const dTgt = e.target.closest('[data-doc-target]');
+  if (dTgt) {
+    const k = dTgt.dataset.docTarget;
+    if (k !== docState.target) {
+      // تغيير نوع المستهدف يبدأ تدفّقاً جديداً: يُمحى السجل والأرقام المرتبطة به
+      docState.target = k; docState.id = ''; docState.group = '';
+      docState.stagiaireId = ''; docState.formateurId = ''; docState.sectionId = ''; docState.specialtyId = '';
+      route(false);
+    }
+    return;
+  }
   const reg = e.target.closest('[data-register]');
   if (reg) { selRegister = reg.dataset.register; viewState.q = ''; viewState.filter = ''; route(false); return; }
   const progDl = e.target.closest('[data-program-download]');

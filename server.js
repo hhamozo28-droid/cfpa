@@ -16,6 +16,10 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const DATA_DIR = path.join(ROOT, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const BACKUP_FILE = path.join(DATA_DIR, 'db.backup.json');
+/* نسخ مدوّرة بتوقيت: تُحتفظ بآخر 10 نسخ في data/backups/ كي لا تُدمَّر سلسلة
+ * الاحتياط بحفظين متتاليين (مثل: مسح كل السجلات ثم تحميل بيانات تجريبية). */
+const BACKUP_DIR = path.join(DATA_DIR, 'backups');
+const BACKUP_RE = /^db\.\d{8}-\d{6}\.json$/;
 const PORT = process.env.PORT || 3105; // 3000 مشغول بتطبيق Node آخر على هذا الجهاز
 // مجلد مكتبة ملفات البرامج المحلية التي زوّد بها المستخدم (D:\برامج التكوين)
 const PROGRAMS_LIB_DIR = process.env.PROGRAMS_LIB_DIR || 'D:\\برامج التكوين';
@@ -102,11 +106,28 @@ function loadDb() {
     saveDb();
   }
 }
+function rotateBackup() {
+  try {
+    if (!fs.existsSync(BACKUP_FILE)) return;
+    const cur = fs.readFileSync(BACKUP_FILE);
+    fs.mkdirSync(BACKUP_DIR, { recursive: true });
+    const list = () => fs.readdirSync(BACKUP_DIR).filter(f => BACKUP_RE.test(f)).sort();
+    const all = list();
+    const last = all[all.length - 1];
+    // لا تُكرَّر نسخة مطابقة لآخر نسخة مدوّرة (كل حفظ بلا تغيير لا يضيف ملفاً)
+    if (last && fs.readFileSync(path.join(BACKUP_DIR, last)).equals(cur)) return;
+    const d = new Date(); const p2 = n => String(n).padStart(2, '0');
+    const name = `db.${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.json`;
+    fs.writeFileSync(path.join(BACKUP_DIR, name), cur);
+    const after = list();
+    while (after.length > 10) { try { fs.unlinkSync(path.join(BACKUP_DIR, after.shift())); } catch (e) { break; } }
+  } catch (e) { /* لا نعطل الحفظ بسبب التدوير */ }
+}
 function saveDb() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const tmp = DB_FILE + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(db, null, 2), 'utf8');
-  if (fs.existsSync(DB_FILE)) { try { fs.copyFileSync(DB_FILE, BACKUP_FILE); } catch (e) { /* تجاهل */ } }
+  if (fs.existsSync(DB_FILE)) { try { fs.copyFileSync(DB_FILE, BACKUP_FILE); rotateBackup(); } catch (e) { /* تجاهل */ } }
   fs.renameSync(tmp, DB_FILE);
 }
 
@@ -770,6 +791,32 @@ const server = http.createServer(async (req, res) => {
       for (const c of COLLECTIONS) fresh[c] = Array.isArray(body[c]) ? body[c] : [];
       fresh.settings = { ...defaultSettings(), ...body.settings };
       db = fresh; saveDb(); return sendJson(res, 200, { ok: true });
+    }
+    if (url.pathname === '/api/backups' && req.method === 'GET') {
+      let items = [];
+      try {
+        items = fs.readdirSync(BACKUP_DIR).filter(f => BACKUP_RE.test(f)).sort().reverse().map(f => {
+          const st = fs.statSync(path.join(BACKUP_DIR, f));
+          return { file: f, mtime: st.mtime.toISOString(), size: st.size };
+        });
+      } catch (e) { items = []; }
+      return sendJson(res, 200, { items });
+    }
+    if (url.pathname === '/api/restore' && req.method === 'POST') {
+      const body = await readBody(req);
+      const f = body && typeof body.file === 'string' ? body.file : '';
+      if (!BACKUP_RE.test(f)) return sendJson(res, 400, { error: 'اسم نسخة احتياطية غير صالح' });
+      const p = path.join(BACKUP_DIR, f);
+      if (!fs.existsSync(p)) return sendJson(res, 404, { error: 'النسخة الاحتياطية غير موجودة' });
+      let data;
+      try { data = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return sendJson(res, 400, { error: 'النسخة تالفة: ' + e.message }); }
+      if (!data || typeof data !== 'object' || !data.settings) return sendJson(res, 400, { error: 'النسخة لا تحوي إعدادات صالحة' });
+      const fresh = defaultDb();
+      for (const c of COLLECTIONS) fresh[c] = Array.isArray(data[c]) ? data[c] : [];
+      fresh.settings = { ...defaultSettings(), ...data.settings };
+      // الحفظ بعد الاستعادة يدوّر الحالة الحالية أولاً ضمن النسخ المدوّرة فلا يضيع شيء
+      db = fresh; saveDb();
+      return sendJson(res, 200, { ok: true });
     }
     if (url.pathname === '/api/settings' && req.method === 'POST') {
       const body = await readBody(req);
