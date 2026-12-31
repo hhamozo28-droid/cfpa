@@ -1,0 +1,23 @@
+# بيانات التشغيل المحلية (تحوي بيانات شخصية حقيقية — لا تُرفع)
+data/db.json
+data/db.backup.json
+data/db.backup.*.json
+
+# ملف المكتبة المشتق من استخراج ملفات البرامج (قابل لإعادة التوليد)
+data/specialty-library.json
+
+# مكتبات Node (المشروع لا يحتاجها حالياً لكن احتياطاً)
+node_modules/
+
+# ملفات مؤقتة وسجلات
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# بيئات ومحررات
+.env
+.env.local
+.vscode/
+.idea/

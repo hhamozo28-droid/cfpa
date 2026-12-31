@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسيير مصلحة التكوين الحضوري</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="appShell">
+  <aside id="sidebar" aria-label="التنقل الرئيسي">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ت</div>
+      <div>
+        <strong id="brandCentre">مصلحة التكوين الحضوري</strong>
+        <span id="brandAnnee">السنة التكوينية 2026/2027</span>
+      </div>
+    </div>
+    <nav id="mainNav"></nav>
+    <div class="side-note">
+      <p>البيانات محلية على هذا الجهاز فقط.<br>صدّر نسخة احتياطية بانتظام من الإعدادات.</p>
+    </div>
+  </aside>
+  <div id="mainCol">
+    <header id="topbar">
+      <button id="menuBtn" class="icon-btn" aria-label="القائمة">☰</button>
+      <h1 id="pageTitle">لوحة القيادة</h1>
+      <div class="top-actions">
+        <span id="todayLabel" class="muted"></span>
+        <button class="btn btn-ghost" id="backupBtn" type="button">نسخة احتياطية</button>
+        <button class="btn btn-primary" id="demoBtn" type="button">تحميل بيانات تجريبية</button>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+    <footer class="foot muted">مبني على «دليل تسيير مصالح التكوين الحضوري» (ماي 2017) وتحليله الشامل — عند أي تعارض يُرجع إلى النصوص الرسمية المحدثة لدى المديرية الولائية / الوزارة.</footer>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div id="printPreviewRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+<script src="/js/catalog.js"></script>
+<script src="/js/print.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

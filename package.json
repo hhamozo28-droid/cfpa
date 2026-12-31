@@ -1,0 +1,11 @@
+{
+  "name": "tasir-maslahat-attakwin",
+  "version": "1.0.0",
+  "description": "برنامج تسيير مصلحة التكوين الحضوري — تطبيق محلي عربي (RTL) بدون مكتبات خارجية",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/js/catalog.js && node --check public/js/print.js && node --check public/js/app.js && node --check tests/smoke.js"
+  },
+  "engines": { "node": ">=18" }
+}

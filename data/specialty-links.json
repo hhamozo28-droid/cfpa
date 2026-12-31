@@ -1,0 +1,2457 @@
+{
+ "generatedAt": "2026-12-31T12:42:55.455Z",
+ "source": "D:\\dordoc\\deliverables\\specialties-links.docx",
+ "count": 350,
+ "items": [
+  {
+   "n": 1,
+   "code": "ACP1801",
+   "name": "بناء التراث العمراني",
+   "driveUrl": "https://drive.google.com/drive/folders/1sTxW1T25OvmEnitFphj0j741L6tHf0Df",
+   "archiveUrl": "https://archive.org/details/acp1801"
+  },
+  {
+   "n": 2,
+   "code": "ACP1802",
+   "name": "تقنيات حفظ التراث العمراني",
+   "driveUrl": "https://drive.google.com/drive/folders/1_i0iJgvpFNJrMnh21tZG5vB7qZB6A1NJ",
+   "archiveUrl": "https://archive.org/details/acp1802"
+  },
+  {
+   "n": 3,
+   "code": "ACP1804",
+   "name": "تقني حفظ التراث العمراني",
+   "driveUrl": "https://drive.google.com/drive/folders/1uVhNH8-Rmg-xnBXQBW5-t3NNOHT4ZBum",
+   "archiveUrl": "https://archive.org/details/acp1804"
+  },
+  {
+   "n": 4,
+   "code": "ACP1805",
+   "name": "تقني ترميم التراث العمراني",
+   "driveUrl": "https://drive.google.com/drive/folders/1bAe3NhVzQLjk2x4uCfsZa6ackN6s-xKM",
+   "archiveUrl": "https://archive.org/details/acp1805"
+  },
+  {
+   "n": 5,
+   "code": "ACP1806",
+   "name": "تقني سامٍ في حفظ التراث العمراني",
+   "driveUrl": "https://drive.google.com/drive/folders/10PXjG74AXAssbySylKcocmE4hSB35BCV",
+   "archiveUrl": "https://archive.org/details/acp1806"
+  },
+  {
+   "n": 6,
+   "code": "ACP1807",
+   "name": "قيادة أشغال ترميم التراث العمراني",
+   "driveUrl": "https://drive.google.com/drive/folders/1-NJCVgsQIRLmPfcqJ_34RO3vIqGPyf-6",
+   "archiveUrl": "https://archive.org/details/acp1807"
+  },
+  {
+   "n": 7,
+   "code": "AGR0701",
+   "name": "زراعة الخضر",
+   "driveUrl": "https://drive.google.com/drive/folders/1e-I3h5RP-KK-M-e8P1V0jxx5tbu9LJoq",
+   "archiveUrl": "https://archive.org/details/agr0701"
+  },
+  {
+   "n": 8,
+   "code": "AGR0702",
+   "name": "زراعة الأشجار المثمرة",
+   "driveUrl": "https://drive.google.com/drive/folders/15ubq6eJzrP0e9PK8uuhL4a6kww2fjJnp",
+   "archiveUrl": "https://archive.org/details/agr0702"
+  },
+  {
+   "n": 9,
+   "code": "AGR0703",
+   "name": "البستنة",
+   "driveUrl": "https://drive.google.com/drive/folders/1cJGTGjXxfgcJbbwwd-5NJlLoyiFUPduA",
+   "archiveUrl": "https://archive.org/details/agr0703"
+  },
+  {
+   "n": 10,
+   "code": "AGR0703PEAPP",
+   "name": "البستنة (تكوين عن طريق التمهين)",
+   "driveUrl": "https://drive.google.com/drive/folders/1AjYTV_czl5bDJrAxwemu2ZugYCL-hZDB",
+   "archiveUrl": ""
+  },
+  {
+   "n": 11,
+   "code": "AGR0704",
+   "name": "الحبوب الكبرى",
+   "driveUrl": "https://drive.google.com/drive/folders/1VOrutH0_Ld1AoD3k66w8PkYhPYjy8vW0",
+   "archiveUrl": "https://archive.org/details/agr0704"
+  },
+  {
+   "n": 12,
+   "code": "AGR0705",
+   "name": "الزراعات الصحراوية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ilvJvP7znvUBzTnjcSUQ4vZRWZz9deI6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 13,
+   "code": "AGR0707",
+   "name": "تربية الخيول",
+   "driveUrl": "https://drive.google.com/drive/folders/1WwAYCuI71wroHHilsa6yXFHSkl0nuuCO",
+   "archiveUrl": "https://archive.org/details/agr0707"
+  },
+  {
+   "n": 14,
+   "code": "AGR0713",
+   "name": "تربية النحل",
+   "driveUrl": "https://drive.google.com/drive/folders/1By9ycjnHpCWiqbc7VNOSRYKvE25ml9KV",
+   "archiveUrl": "https://archive.org/details/agr0713"
+  },
+  {
+   "n": 15,
+   "code": "AGR0716",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1uI2_AOOyZZGdWmmW9phBLTWxEJbDA68h",
+   "archiveUrl": ""
+  },
+  {
+   "n": 16,
+   "code": "AGR09Q",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/10M_trqOxUdOCFabJhd6EDk1yk1sHJV5C",
+   "archiveUrl": ""
+  },
+  {
+   "n": 17,
+   "code": "AGR1201",
+   "name": "الأعوان الغابيون",
+   "driveUrl": "https://drive.google.com/drive/folders/1vl4relRR2M1YKZNPJWp2_QMFl4lt215e",
+   "archiveUrl": "https://archive.org/details/forest-auxiliaries"
+  },
+  {
+   "n": 18,
+   "code": "AGR1207",
+   "name": "النباتات الطبية والعطرية والمنكهة",
+   "driveUrl": "https://drive.google.com/drive/folders/1JguoKgC-Vv7NtiZ_-7jO9KagmhBJHzW8",
+   "archiveUrl": "https://archive.org/details/medicinal-aromatic-plants"
+  },
+  {
+   "n": 19,
+   "code": "AGR33Q",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/15hM97VpOm6IoIz6Pu0J87ER-MCgis61F",
+   "archiveUrl": ""
+  },
+  {
+   "n": 20,
+   "code": "AIG0712",
+   "name": "تقنيات الطباعة",
+   "driveUrl": "https://drive.google.com/drive/folders/1siVZqt9AYcWis9nlUyCwcN3Y4hKyt_4a",
+   "archiveUrl": "https://archive.org/details/printing-techniques"
+  },
+  {
+   "n": 21,
+   "code": "AIG1201",
+   "name": "قيادة وسائل الطباعة بالحفر والمرونة",
+   "driveUrl": "https://drive.google.com/drive/folders/13ioMJ18uhF4GMaAGWG13XpkfXnlFnjvO",
+   "archiveUrl": "https://archive.org/details/aig1201"
+  },
+  {
+   "n": 22,
+   "code": "AIG1203",
+   "name": "مصمم معلوماتي وإخراج",
+   "driveUrl": "https://drive.google.com/drive/folders/1AB1a6GnKGlnUkYOo2JzWzFxba__ppD3o",
+   "archiveUrl": ""
+  },
+  {
+   "n": 23,
+   "code": "AIG1205",
+   "name": "دراسة وإنجاز المنتجات المطبوعة",
+   "driveUrl": "https://drive.google.com/drive/folders/1GryccYUe8oIkqQNE1rh5XSkpK3UfldiY",
+   "archiveUrl": ""
+  },
+  {
+   "n": 24,
+   "code": "ART0701",
+   "name": "نحت على الخشب",
+   "driveUrl": "https://drive.google.com/drive/folders/1pS8cp1IQMrBZJpDO6YuYr3z_dxdQnz5R",
+   "archiveUrl": "https://archive.org/details/art0701"
+  },
+  {
+   "n": 25,
+   "code": "ART0702",
+   "name": "الحدادة الفنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1i9uL8Mx4YRZDBSLHDNE5Lwv0MAI7hwsv",
+   "archiveUrl": "https://archive.org/details/art0702"
+  },
+  {
+   "n": 26,
+   "code": "ART0703",
+   "name": "النحت على الجبس",
+   "driveUrl": "https://drive.google.com/drive/folders/1DYWq3t3wjHRXz5L4Z4WLtTWaZRDVZDUL",
+   "archiveUrl": "https://archive.org/details/art0703"
+  },
+  {
+   "n": 27,
+   "code": "ART0704",
+   "name": "الخزف - خيار الفخار",
+   "driveUrl": "https://drive.google.com/drive/folders/13HrVlGp7knAompwhwIbew5S8f3lsh7he",
+   "archiveUrl": "https://archive.org/details/art0704"
+  },
+  {
+   "n": 28,
+   "code": "ART0705PE",
+   "name": "النسيج التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/1sz6pbi_h8SSvwcqkEqwPkHMvWlKghdQ7",
+   "archiveUrl": "https://archive.org/details/art0705pe"
+  },
+  {
+   "n": 29,
+   "code": "ART0709",
+   "name": "المجوهرات التقليدية",
+   "driveUrl": "https://drive.google.com/drive/folders/1V1HJ46V1Kq97PIF09enMjNtDDFiLZmN9",
+   "archiveUrl": "https://archive.org/details/art0709"
+  },
+  {
+   "n": 30,
+   "code": "ART0710PE",
+   "name": "التطريز",
+   "driveUrl": "https://drive.google.com/drive/folders/1_DMHrRqkYiViJBbuESc-7UyvR6U_aTH0",
+   "archiveUrl": "https://archive.org/details/art0710pe"
+  },
+  {
+   "n": 31,
+   "code": "ART0711",
+   "name": "الطلاء والخط والزخرفة",
+   "driveUrl": "https://drive.google.com/drive/folders/1-61nbE6MR8yodwm1NlB9OFHw7C-NwXLA",
+   "archiveUrl": "https://archive.org/details/art0711"
+  },
+  {
+   "n": 32,
+   "code": "ART0713",
+   "name": "الخزف - خيار الزليج",
+   "driveUrl": "https://drive.google.com/drive/folders/12KObYvr8qPCUo3Q2HjJe5iZDQa3yVpoe",
+   "archiveUrl": "https://archive.org/details/ceramics-zellige-option"
+  },
+  {
+   "n": 33,
+   "code": "ART0714",
+   "name": "اللباس التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/1P-69nPm-Di21i9C4QrCE9MdSVEkYQ8vN",
+   "archiveUrl": "https://archive.org/details/traditional-clothing"
+  },
+  {
+   "n": 34,
+   "code": "ART0714PE",
+   "name": "اللباس التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/13Hu3ujMEFMLluslST8SNCXdlKH94iKUX",
+   "archiveUrl": "https://archive.org/details/art0714pe"
+  },
+  {
+   "n": 35,
+   "code": "ART11QPE",
+   "name": "التطريز اليدوي",
+   "driveUrl": "https://drive.google.com/drive/folders/10rPLGQIhEh2qXVffQfDp5p_xTj4O35Ca",
+   "archiveUrl": "https://archive.org/details/art11qpe"
+  },
+  {
+   "n": 36,
+   "code": "ART1201",
+   "name": "نسيج الوبر - خيار المنسوج",
+   "driveUrl": "https://drive.google.com/drive/folders/1PuJApKtMmlrDM9KPanbkOdOb6filhxo8",
+   "archiveUrl": "https://archive.org/details/wool-fabric-woven-option"
+  },
+  {
+   "n": 37,
+   "code": "ART1201PEAPP",
+   "name": "النسيج المسطح - خيار منسوج",
+   "driveUrl": "https://drive.google.com/drive/folders/1sVYmSpBf9-OCHnDTsK01vW60EdWyu8A2",
+   "archiveUrl": "https://archive.org/details/art1201peapp"
+  },
+  {
+   "n": 38,
+   "code": "ART1202",
+   "name": "الفريدة - زخرفة الجلد",
+   "driveUrl": "https://drive.google.com/drive/folders/1k2fienoCGt17YcbhR2hprcFJScvRansr",
+   "archiveUrl": "https://archive.org/details/farida-leather-decoration"
+  },
+  {
+   "n": 39,
+   "code": "ART1203",
+   "name": "التطريز التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/1oDCb1-_3CtCG5q8RDdftGvcpkJey2CuR",
+   "archiveUrl": ""
+  },
+  {
+   "n": 40,
+   "code": "ART1203PEAPP",
+   "name": "التطريز التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/1bc-yakABk1mcB7m1TT746MTdByfR3ciw",
+   "archiveUrl": "https://archive.org/details/art1203peapp"
+  },
+  {
+   "n": 41,
+   "code": "ART1204",
+   "name": "الفخار التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/1SocMWrn-utubSGCbRNh0ecfTr_18JKbT",
+   "archiveUrl": "https://archive.org/details/traditional-pottery"
+  },
+  {
+   "n": 42,
+   "code": "ART1207",
+   "name": "فن الخط العربي",
+   "driveUrl": "https://drive.google.com/drive/folders/1QR6uUu5khXDuVHu1diKYuUl90Avya_Ow",
+   "archiveUrl": "https://archive.org/details/arabic-calligraphy-lessons"
+  },
+  {
+   "n": 43,
+   "code": "ART1209",
+   "name": "المجوهرات والصياغة والترصيع",
+   "driveUrl": "https://drive.google.com/drive/folders/1AgTKa_k2iB1dVkxVD1ZRBYixZBuEPwkR",
+   "archiveUrl": ""
+  },
+  {
+   "n": 44,
+   "code": "ART12QPE",
+   "name": "التطريز الآلي",
+   "driveUrl": "https://drive.google.com/drive/folders/1eAayKDqOZrhgFQdynKTIzREW280YFtQM",
+   "archiveUrl": "https://archive.org/details/art12qpe"
+  },
+  {
+   "n": 45,
+   "code": "ART16QPE",
+   "name": "الشبيكة",
+   "driveUrl": "https://drive.google.com/drive/folders/15OThVPlKYg8aCND9SVTgsi4IDkwdBibN",
+   "archiveUrl": "https://archive.org/details/art16qpe"
+  },
+  {
+   "n": 46,
+   "code": "ART21QPE",
+   "name": "المكرمية",
+   "driveUrl": "https://drive.google.com/drive/folders/1e6uHfk7zOQPnob_WVjV8HUkTcy59rIIC",
+   "archiveUrl": "https://archive.org/details/art21qpe"
+  },
+  {
+   "n": 47,
+   "code": "BAM0701",
+   "name": "نجارة المباني",
+   "driveUrl": "https://drive.google.com/drive/folders/1qrIKx08FTHX1qrMMyA9-fUbzrU2rZfMn",
+   "archiveUrl": ""
+  },
+  {
+   "n": 48,
+   "code": "BAM0701PE",
+   "name": "نجارة البناء",
+   "driveUrl": "https://drive.google.com/drive/folders/1EjNBDL4c81YdRV2lar4yEfTeXdfzA1er",
+   "archiveUrl": "https://archive.org/details/bam0701pe"
+  },
+  {
+   "n": 49,
+   "code": "BAM0702",
+   "name": "نجارة الهياكل الخشبية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ZG3555IloWz8hK2ExvEVnhSEZkyY4SKY",
+   "archiveUrl": ""
+  },
+  {
+   "n": 50,
+   "code": "BAM0703",
+   "name": "النجارة البحرية",
+   "driveUrl": "https://drive.google.com/drive/folders/1k20PX-z8hGo_GVE59wAWN4oPEEF_zXLO",
+   "archiveUrl": ""
+  },
+  {
+   "n": 51,
+   "code": "BAM0704",
+   "name": "نجارة الأثاث الفني",
+   "driveUrl": "https://drive.google.com/drive/folders/1YlgV7K2duT2TcYBt_mGeSoeFmlVjb9Bm",
+   "archiveUrl": ""
+  },
+  {
+   "n": 52,
+   "code": "BAM0704PEAPP",
+   "name": "النجارة الفنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1WXSKyPIPw_pd9uTbMi43jykZmNxeCgFi",
+   "archiveUrl": "https://archive.org/details/bam0704peapp"
+  },
+  {
+   "n": 53,
+   "code": "BAM0705",
+   "name": "نجارة التجهيزات الداخلية",
+   "driveUrl": "https://drive.google.com/drive/folders/1HgmY48_VLB88Ks4I3PP6VtrlaKtGaawA",
+   "archiveUrl": ""
+  },
+  {
+   "n": 54,
+   "code": "BAM0706",
+   "name": "صناعة الخشب",
+   "driveUrl": "https://drive.google.com/drive/folders/15KxJeAi09Yxj1UJVGqrdP20NRQ100wVK",
+   "archiveUrl": ""
+  },
+  {
+   "n": 55,
+   "code": "BTP02QPE",
+   "name": "مساعد بنّاء",
+   "driveUrl": "https://drive.google.com/drive/folders/1bmV4oYXXOwSeeDeUxARb2sua10DoAGz-",
+   "archiveUrl": "https://archive.org/details/btp02qpe"
+  },
+  {
+   "n": 56,
+   "code": "BTP0701",
+   "name": "البناء",
+   "driveUrl": "https://drive.google.com/drive/folders/1c-wDwF6n0G_s_z37F4XNwgGTgRVOGtSO",
+   "archiveUrl": ""
+  },
+  {
+   "n": 57,
+   "code": "BTP0701PEAPP",
+   "name": "البناء",
+   "driveUrl": "https://drive.google.com/drive/folders/1PDgqGllZCSozf3Q_5aUlDv1C3xgaR20C",
+   "archiveUrl": "https://archive.org/details/btp0701peapp"
+  },
+  {
+   "n": 58,
+   "code": "BTP0702",
+   "name": "أشغال الجبس والبلاكوستر",
+   "driveUrl": "https://drive.google.com/drive/folders/1Z0NSywzPOVypB4-qCYRW9hKqziRBB-zv",
+   "archiveUrl": ""
+  },
+  {
+   "n": 59,
+   "code": "BTP0703",
+   "name": "الطلاء والزجاج",
+   "driveUrl": "https://drive.google.com/drive/folders/1mbAevDS3xBdzpxoXP_TYWb_QvcgEcsfA",
+   "archiveUrl": "https://archive.org/details/painting-glazing"
+  },
+  {
+   "n": 60,
+   "code": "BTP0705",
+   "name": "التبليط والفسيفساء",
+   "driveUrl": "https://drive.google.com/drive/folders/10DlO5AIYJmI8LEExqphH22VLUEPyjW9_",
+   "archiveUrl": "https://archive.org/details/tiling-mosaic"
+  },
+  {
+   "n": 61,
+   "code": "BTP0706",
+   "name": "التركيبات الصحية والغازية",
+   "driveUrl": "https://drive.google.com/drive/folders/18y16FqarNxd6jtaNYj8u6y8tvcXwjAbz",
+   "archiveUrl": ""
+  },
+  {
+   "n": 62,
+   "code": "BTP0706PE",
+   "name": "التركيب الصحي والغاز",
+   "driveUrl": "https://drive.google.com/drive/folders/1vNTAg2xXDgtFfCUDy5yHJvF-xlIvPupe",
+   "archiveUrl": "https://archive.org/details/btp0706pe"
+  },
+  {
+   "n": 63,
+   "code": "BTP0706PEAPP",
+   "name": "التركيبات الصحية والغاز",
+   "driveUrl": "https://drive.google.com/drive/folders/1gAGfgOAvsqCwlwVYX7bAQjFIbTl3VwQC",
+   "archiveUrl": ""
+  },
+  {
+   "n": 64,
+   "code": "BTP0707",
+   "name": "التدفئة المركزية",
+   "driveUrl": "https://drive.google.com/drive/folders/1JayTHzTljoEDAhHjgUSP59Cptxvtyoes",
+   "archiveUrl": ""
+  },
+  {
+   "n": 65,
+   "code": "BTP0707PEAPP",
+   "name": "التدفئة المركزية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ia4i3d0TC2OuCI-012gWN7pcWhLG7RpI",
+   "archiveUrl": "https://archive.org/details/btp0707peapp"
+  },
+  {
+   "n": 66,
+   "code": "BTP0708",
+   "name": "القوالب والتسليح",
+   "driveUrl": "https://drive.google.com/drive/folders/10daIKz5CZlAfngcXnrZlQ1KaC3fFeSnC",
+   "archiveUrl": "https://archive.org/details/formwork-rebar"
+  },
+  {
+   "n": 67,
+   "code": "BTP0709",
+   "name": "العزل المائي",
+   "driveUrl": "https://drive.google.com/drive/folders/16bjopP9Zp-YwnEgUd2uCRmfWbIttPG06",
+   "archiveUrl": ""
+  },
+  {
+   "n": 68,
+   "code": "BTP0710",
+   "name": "نحت وتركيب الحجر والرخام",
+   "driveUrl": "https://drive.google.com/drive/folders/1LRDyhoRr6yBPhDznGBTMalG0bychIafN",
+   "archiveUrl": "https://archive.org/details/stone-marble-carving"
+  },
+  {
+   "n": 69,
+   "code": "BTP0711",
+   "name": "مشغل مخبر ميكانيكا التربة",
+   "driveUrl": "https://drive.google.com/drive/folders/10S1evwF_5K7mxxMF_36h0rIG7UNiRCeA",
+   "archiveUrl": "https://archive.org/details/soil-mechanics-lab-technician"
+  },
+  {
+   "n": 70,
+   "code": "BTP0712",
+   "name": "البناء الموسع",
+   "driveUrl": "https://drive.google.com/drive/folders/1KRjQDin9u1p-XF0rv8lRnaoMDIirv-3i",
+   "archiveUrl": ""
+  },
+  {
+   "n": 71,
+   "code": "BTP0713",
+   "name": "نجارة الهياكل والتغطية الخشبية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ie8qybhuGrGHzfYZQ6IBYrMzv_72W8pL",
+   "archiveUrl": "https://archive.org/details/roof-frame-carpentry"
+  },
+  {
+   "n": 72,
+   "code": "BTP0715",
+   "name": "المساحة والطبوغرافيا",
+   "driveUrl": "https://drive.google.com/drive/folders/1D6wL8QaUv2ZSHB8b0_xxfxgrodbYl8Mc",
+   "archiveUrl": "https://archive.org/details/surveying-topography"
+  },
+  {
+   "n": 73,
+   "code": "BTP0716",
+   "name": "متابعة إنجاز البناء",
+   "driveUrl": "https://drive.google.com/drive/folders/14rnX7nz2W3KycEA0WdQQ_gxAUt9WJTRA",
+   "archiveUrl": "https://archive.org/details/construction-supervision"
+  },
+  {
+   "n": 74,
+   "code": "BTP0717",
+   "name": "الأشغال العمومية والمنشآت الفنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1dQ35tgmFT0TbDwFQeLutmLt-RSaR1spP",
+   "archiveUrl": ""
+  },
+  {
+   "n": 75,
+   "code": "BTP0718",
+   "name": "الجيوتقنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1_6lfuZaU2rljnVhVBBJ-nJhQGunzu5xR",
+   "archiveUrl": ""
+  },
+  {
+   "n": 76,
+   "code": "BTP0720",
+   "name": "قيادة أشغال البناء",
+   "driveUrl": "https://drive.google.com/drive/folders/1eHX93p_Qt-AL0D44jDqBXaNjoIiseSpI",
+   "archiveUrl": ""
+  },
+  {
+   "n": 77,
+   "code": "BTP0721",
+   "name": "الطرق والشبكات المختلفة",
+   "driveUrl": "https://drive.google.com/drive/folders/1TFYQzwOpu_1QD9Lvu7XWHCOHriqr6AfR",
+   "archiveUrl": ""
+  },
+  {
+   "n": 78,
+   "code": "BTP0721PEAPP",
+   "name": "الطبوغرافيا",
+   "driveUrl": "https://drive.google.com/drive/folders/1ut6zZAm2-RxvjpVITYDdpE1aqjtB-XEB",
+   "archiveUrl": "https://archive.org/details/btp0721peapp"
+  },
+  {
+   "n": 79,
+   "code": "BTP0722",
+   "name": "قيادة أشغال الأشغال العمومية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ZFnKhlfQpJvEcMSQSm3WsulZ3BvjbKv1",
+   "archiveUrl": ""
+  },
+  {
+   "n": 80,
+   "code": "BTP0723PE",
+   "name": "مقايس ومتحقق ودراسة الأسعار",
+   "driveUrl": "https://drive.google.com/drive/folders/13UFRehNCEtglgWdqa7qWs_a-4M522Eh_",
+   "archiveUrl": "https://archive.org/details/btp0723pe"
+  },
+  {
+   "n": 81,
+   "code": "BTP0724",
+   "name": "الرسم الهندسي المعماري",
+   "driveUrl": "https://drive.google.com/drive/folders/1K8qRMZ5-HUngq99Q3Buz8eGDgrLFYi-Q",
+   "archiveUrl": ""
+  },
+  {
+   "n": 82,
+   "code": "BTP0725",
+   "name": "الرسم الهندسي للخرسانة المسلحة",
+   "driveUrl": "https://drive.google.com/drive/folders/1Zygm-U_WWVQJsrgj-8_yP2KTNs9pqvpv",
+   "archiveUrl": ""
+  },
+  {
+   "n": 83,
+   "code": "BTP0726",
+   "name": "التهيئة العمرانية",
+   "driveUrl": "https://drive.google.com/drive/folders/1oGbEkeOkDRGzv7j4Rxj6EdSz5zwsp7Sj",
+   "archiveUrl": ""
+  },
+  {
+   "n": 84,
+   "code": "BTP0727",
+   "name": "التجهيزات الصحية والتدفئة والتكييف",
+   "driveUrl": "https://drive.google.com/drive/folders/1TH7GAFd1vLukFy81noTEOiVbfhndGk9e",
+   "archiveUrl": ""
+  },
+  {
+   "n": 85,
+   "code": "BTP0730",
+   "name": "إعادة تأهيل وترميم المسكن",
+   "driveUrl": "https://drive.google.com/drive/folders/1zGBvzVjORpN0p0u-7auxG7T3HF2H9HUy",
+   "archiveUrl": ""
+  },
+  {
+   "n": 86,
+   "code": "BTP1201",
+   "name": "الجبس والبلاطات الجبسية",
+   "driveUrl": "https://drive.google.com/drive/folders/1Txrli9mYa3JbggwNMOhxRO_Me-ZEOIZb",
+   "archiveUrl": ""
+  },
+  {
+   "n": 87,
+   "code": "BTP1202",
+   "name": "تقني في التهيئة العمرانية",
+   "driveUrl": "https://drive.google.com/drive/folders/1Xcqj1XoYsCMQ-p3511mZkmfGpvsD3x8a",
+   "archiveUrl": ""
+  },
+  {
+   "n": 88,
+   "code": "BTP1205",
+   "name": "تقني في ميكانيكا التربة",
+   "driveUrl": "https://drive.google.com/drive/folders/1lQyYAIiSXKVom3uYp2jwpKZnqHsXzw-c",
+   "archiveUrl": ""
+  },
+  {
+   "n": 89,
+   "code": "BTP1206",
+   "name": "تقني في الأشغال العمومية",
+   "driveUrl": "https://drive.google.com/drive/folders/1B6QYeO8IkLlnZYKYCQT0egXMywTpN4Hw",
+   "archiveUrl": ""
+  },
+  {
+   "n": 90,
+   "code": "BTP1206PE",
+   "name": "تقني سامٍ في الأشغال العمومية",
+   "driveUrl": "https://drive.google.com/drive/folders/10ArirdzSwsMizBJUqy-PHMeqEJDQ1zyp",
+   "archiveUrl": "https://archive.org/details/btp1206pe"
+  },
+  {
+   "n": 91,
+   "code": "BTP1206PEAPP",
+   "name": "تقني في الأشغال العمومية",
+   "driveUrl": "https://drive.google.com/drive/folders/1khols1ZOgDJt3nXZ6egPdVTENWQqrTrn",
+   "archiveUrl": "https://archive.org/details/btp1206peapp"
+  },
+  {
+   "n": 92,
+   "code": "BTP1207",
+   "name": "الطرق والشبكات المختلفة",
+   "driveUrl": "https://drive.google.com/drive/folders/1sSJQGxlwTb3f5YPtHMrIr_qAxKtttdTT",
+   "archiveUrl": ""
+  },
+  {
+   "n": 93,
+   "code": "BTP1208",
+   "name": "رسم الدراسات - خيار العمارة",
+   "driveUrl": "https://drive.google.com/drive/folders/1AkUwLea3bNt0gX62bIstfJd1zfSGo28M",
+   "archiveUrl": ""
+  },
+  {
+   "n": 94,
+   "code": "BTP1210",
+   "name": "تقني سامٍ في إدارة منشآت البناء",
+   "driveUrl": "https://drive.google.com/drive/folders/1VRUbJ7LFO1JjkTh7kdDAtr6fEseiFpAP",
+   "archiveUrl": ""
+  },
+  {
+   "n": 95,
+   "code": "BTP1212",
+   "name": "الخرائطية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ulj-9fcIDviRZZudbJj92CMkoDOOpvAh",
+   "archiveUrl": ""
+  },
+  {
+   "n": 96,
+   "code": "BTP1213",
+   "name": "عامل تنفيذ في الخرسانة المسبقة الإجهاد",
+   "driveUrl": "https://drive.google.com/drive/folders/15oqepJOeG82Yp-2eQeojF7Hx6DfDKHWT",
+   "archiveUrl": "https://archive.org/details/prestressed-concrete-worker"
+  },
+  {
+   "n": 97,
+   "code": "BTP1214",
+   "name": "التركيبات الصحية",
+   "driveUrl": "https://drive.google.com/drive/folders/1zFcA7Bz67o1k-P62HX_e93g10hYlHfNx",
+   "archiveUrl": "https://archive.org/details/sanitary-installations"
+  },
+  {
+   "n": 98,
+   "code": "BTP1214PE",
+   "name": "التركيب الصحي",
+   "driveUrl": "https://drive.google.com/drive/folders/1Y1du5WUtd4DdmcqziZuJibE4wZK0siMg",
+   "archiveUrl": "https://archive.org/details/btp1214pe"
+  },
+  {
+   "n": 99,
+   "code": "BTP1214PEAPP",
+   "name": "المركب الصحي - السبّاك",
+   "driveUrl": "https://drive.google.com/drive/folders/1ACzGx3QFg0Zdc1iQamQfr-ACxiV20sk0",
+   "archiveUrl": "https://archive.org/details/btp1214peapp"
+  },
+  {
+   "n": 100,
+   "code": "BTP1801",
+   "name": "عامل صيانة الطرق",
+   "driveUrl": "https://drive.google.com/drive/folders/1Jw_ozx2jq37lcUxFoZHLwLLCyYa-76bt",
+   "archiveUrl": "https://archive.org/details/road-maintenance-worker"
+  },
+  {
+   "n": 101,
+   "code": "BTP1802",
+   "name": "المفروشات والموكيت",
+   "driveUrl": "https://drive.google.com/drive/folders/15YdqIlgj475-DuQvRkCke8InOfjAI118",
+   "archiveUrl": ""
+  },
+  {
+   "n": 102,
+   "code": "BTP1803",
+   "name": "تهيئة المسكن وإعادة تأهيله",
+   "driveUrl": "https://drive.google.com/drive/folders/1PZn9WOWgVW2MIIE8AYAgUUlqUg0zirhb",
+   "archiveUrl": ""
+  },
+  {
+   "n": 103,
+   "code": "BTP1804",
+   "name": "العزل الحراري والصوتي",
+   "driveUrl": "https://drive.google.com/drive/folders/10pR4zMv09ofF1eDFqv7w5gDWfvxU_9AB",
+   "archiveUrl": ""
+  },
+  {
+   "n": 104,
+   "code": "BTP1902",
+   "name": "واجهات المباني",
+   "driveUrl": "https://drive.google.com/drive/folders/1o-QIceNXMgqtUzhyZWFAX5AuVl2V71FW",
+   "archiveUrl": ""
+  },
+  {
+   "n": 105,
+   "code": "CIP1201",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1OUwikwcj7g7FMRuO5n2xX0tBWF2K-y8Y",
+   "archiveUrl": ""
+  },
+  {
+   "n": 106,
+   "code": "CIP1803",
+   "name": "صناعة الورق والكرتون - تحويل",
+   "driveUrl": "https://drive.google.com/drive/folders/1wAoFnzUdBC4HdI8G_nH-15M0JScxXK7m",
+   "archiveUrl": ""
+  },
+  {
+   "n": 107,
+   "code": "CIP1901",
+   "name": "البلاستيك وتحويله",
+   "driveUrl": "https://drive.google.com/drive/folders/15S4aaCl_4Ht8t1_9cVR39_H4cAq9Nn9C",
+   "archiveUrl": ""
+  },
+  {
+   "n": 108,
+   "code": "CIT0703",
+   "name": "تقني في الكيمياء",
+   "driveUrl": "https://drive.google.com/drive/folders/1ga6qsmRD5tr4uZtUALu5bo0i4tI-I4Sh",
+   "archiveUrl": "https://archive.org/details/chemical-technician"
+  },
+  {
+   "n": 109,
+   "code": "CML0701",
+   "name": "اللحام",
+   "driveUrl": "https://drive.google.com/drive/folders/1vvlTRXPL1PIkOUtWPm4A7-8EjsOGGokP",
+   "archiveUrl": "https://archive.org/details/welding-lessons"
+  },
+  {
+   "n": 110,
+   "code": "CML0702",
+   "name": "سمكرة وطلاء السيارات",
+   "driveUrl": "https://drive.google.com/drive/folders/1r8k2f8y6EFhNplyYXVGiqz9SoSg-eNJe",
+   "archiveUrl": ""
+  },
+  {
+   "n": 111,
+   "code": "CML0703",
+   "name": "النجارة المعدنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1sNzT1iT9XQ6l8vVSm1264ypQgjr71vNh",
+   "archiveUrl": "https://archive.org/details/metal-carpentry"
+  },
+  {
+   "n": 112,
+   "code": "CML0704",
+   "name": "نجارة الألمنيوم والبلاستيك",
+   "driveUrl": "https://drive.google.com/drive/folders/1m1tfDQKHIV3nplRdY2TfjngHkSmokrOG",
+   "archiveUrl": ""
+  },
+  {
+   "n": 113,
+   "code": "CML0705",
+   "name": "الهياكل المعدنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1qxLnmY2iKP-glolWBO_ijonyJS-W1GTt",
+   "archiveUrl": "https://archive.org/details/steel-structures"
+  },
+  {
+   "n": 114,
+   "code": "CML0706",
+   "name": "عامل في الطلاء الصناعي",
+   "driveUrl": "https://drive.google.com/drive/folders/1bVTI3EPBu1tpA7dlV1jzg-u9ZqKrN9Da",
+   "archiveUrl": "https://archive.org/details/industrial-painting-worker"
+  },
+  {
+   "n": 115,
+   "code": "CML0707",
+   "name": "الشودرون",
+   "driveUrl": "https://drive.google.com/drive/folders/1kcce4KN-TJLrh3X_kXqWkKQJ3u48bgLr",
+   "archiveUrl": ""
+  },
+  {
+   "n": 116,
+   "code": "CML0708",
+   "name": "لحام الأنابيب",
+   "driveUrl": "https://drive.google.com/drive/folders/1h-mmclOdV0gy72PgN6gAJb31jcz-AXg-",
+   "archiveUrl": ""
+  },
+  {
+   "n": 117,
+   "code": "CML0709",
+   "name": "مراقبة الجودة البعدية في البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/1wFb4kW5kzJtVthPuEux2gECZwXHEkSG1",
+   "archiveUrl": "https://archive.org/details/metal-construction-quality-control"
+  },
+  {
+   "n": 118,
+   "code": "CML0710",
+   "name": "الرسم في البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/12yxw8UFtSK4g8SSPNJiREWiHxu6urjUb",
+   "archiveUrl": "https://archive.org/details/metal-construction-drafting"
+  },
+  {
+   "n": 119,
+   "code": "CML0711",
+   "name": "مراقبة اللحام",
+   "driveUrl": "https://drive.google.com/drive/folders/1R8crWhIazBoHQ56H82QzBnYo3dGpFJO4",
+   "archiveUrl": ""
+  },
+  {
+   "n": 120,
+   "code": "CML0712",
+   "name": "تصنيع نجارة الألمنيوم والبلاستيك",
+   "driveUrl": "https://drive.google.com/drive/folders/1591YeCzAMC6loMV2Fk7YGSfuT1hS4Aik",
+   "archiveUrl": ""
+  },
+  {
+   "n": 121,
+   "code": "CML0713",
+   "name": "الجدولة وإطلاق أوامر التصنيع في البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/1iT6nLFbOI-dTfxwUZEf2G7O7bcj-Ryux",
+   "archiveUrl": "https://archive.org/details/metal-manufacturing-scheduling"
+  },
+  {
+   "n": 122,
+   "code": "CML0715",
+   "name": "دراسات الهياكل المعدنية في البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/1Ljgs0JAaBJbYAIK4zASrckz2NBge0QxF",
+   "archiveUrl": ""
+  },
+  {
+   "n": 123,
+   "code": "CML0716",
+   "name": "تحضير طرق البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/1wbIQnIYr4Er3Qj3o2sr19HF3AuttOrlW",
+   "archiveUrl": "https://archive.org/details/metal-construction-methods"
+  },
+  {
+   "n": 124,
+   "code": "CML0716E",
+   "name": "دراسة وتصميم نجارة الألمنيوم والبلاستيك",
+   "driveUrl": "https://drive.google.com/drive/folders/1R7eC2egsNn58wKotbox19CaIISBlsgT3",
+   "archiveUrl": ""
+  },
+  {
+   "n": 125,
+   "code": "CML1201",
+   "name": "الأقفال والسرر",
+   "driveUrl": "https://drive.google.com/drive/folders/1zd7BUi2ZKCbl-OBlQO53McDOfnSPgp0p",
+   "archiveUrl": "https://archive.org/details/locks-bed-frames"
+  },
+  {
+   "n": 126,
+   "code": "CML1202",
+   "name": "الحدادة وسمكرة السيارات",
+   "driveUrl": "https://drive.google.com/drive/folders/16P_-JKqUhSc83Y0WNXmbULEVPvALshDI",
+   "archiveUrl": "https://archive.org/details/forging-auto-bodywork"
+  },
+  {
+   "n": 127,
+   "code": "CML1203",
+   "name": "دهان هيكل السيارات",
+   "driveUrl": "https://drive.google.com/drive/folders/15hJkBr8uSDjI_V53JKUSExTy6ANBHHW1",
+   "archiveUrl": ""
+  },
+  {
+   "n": 128,
+   "code": "CML1204",
+   "name": "لحام الصفائح والمقاطع",
+   "driveUrl": "https://drive.google.com/drive/folders/11FhwCJW1zmWVcL0Vgn-tlgsawE4sxF4b",
+   "archiveUrl": ""
+  },
+  {
+   "n": 129,
+   "code": "CML1205",
+   "name": "رسم الدراسات في البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/10ExA7xudqUePz2KQuqsNnKYGEMaaFt5J",
+   "archiveUrl": ""
+  },
+  {
+   "n": 130,
+   "code": "CML1205N3",
+   "name": "رسم البناء المعدني",
+   "driveUrl": "https://drive.google.com/drive/folders/1SjsoSyQoWkB0jBvA9EzbN49mp0pOaWJh",
+   "archiveUrl": "https://archive.org/details/metal-construction-drafting-basics"
+  },
+  {
+   "n": 131,
+   "code": "CML1206",
+   "name": "الشودرونية وتجهيز الأنابيب الصناعية",
+   "driveUrl": "https://drive.google.com/drive/folders/1qMLnFS9-e82YxLfr5VO_rz3gDgiOTJYc",
+   "archiveUrl": "https://archive.org/details/boilermaking-industrial-piping"
+  },
+  {
+   "n": 132,
+   "code": "CMS0701",
+   "name": "الخراطة",
+   "driveUrl": "https://drive.google.com/drive/folders/1h-cP7Pc7lNpKY3f5RqhH9JyH2DgyoRaq",
+   "archiveUrl": "https://archive.org/details/turning-lathe"
+  },
+  {
+   "n": 133,
+   "code": "CMS0702",
+   "name": "التفريز",
+   "driveUrl": "https://drive.google.com/drive/folders/10p9w_M8bLk-akkIJUyIpdRD5QlDJJ_Dp",
+   "archiveUrl": "https://archive.org/details/milling-lessons"
+  },
+  {
+   "n": 134,
+   "code": "CMS0702N2",
+   "name": "التفريز",
+   "driveUrl": "https://drive.google.com/drive/folders/15jJs5Mx6gW3R8zbue57CRLNSSO3F9zzM",
+   "archiveUrl": "https://archive.org/details/milling-operations"
+  },
+  {
+   "n": 135,
+   "code": "CMS0704",
+   "name": "سباكة المعادن في القوالب",
+   "driveUrl": "https://drive.google.com/drive/folders/1kQn5wonu16Wrk2vU01YDc08g60i3wQZd",
+   "archiveUrl": "https://archive.org/details/metal-casting-molds"
+  },
+  {
+   "n": 136,
+   "code": "CMS0705",
+   "name": "ميكانيك الصيانة",
+   "driveUrl": "https://drive.google.com/drive/folders/1bCrdiY4W1faYP_9RAc6SCAe6vaxJrurI",
+   "archiveUrl": "https://archive.org/details/maintenance-mechanics"
+  },
+  {
+   "n": 137,
+   "code": "CMS0706",
+   "name": "تحضير الطرائق في التصنيع الميكانيكي",
+   "driveUrl": "https://drive.google.com/drive/folders/1FErCNIFCfd5-4V5Y4arxfMLp4OJ1S2e4",
+   "archiveUrl": "https://archive.org/details/mechanical-manufacturing-methods"
+  },
+  {
+   "n": 138,
+   "code": "CMS0708",
+   "name": "رسم الدراسات في البناء الميكانيكي والحديدي",
+   "driveUrl": "https://drive.google.com/drive/folders/190rKrkzdHCl4Cp6Jpn5FTVoN6sKA41_8",
+   "archiveUrl": "https://archive.org/details/mechanical-iron-construction-drafting"
+  },
+  {
+   "n": 139,
+   "code": "CMS0709",
+   "name": "الصيانة الصناعية في التصنيع الميكانيكي",
+   "driveUrl": "https://drive.google.com/drive/folders/13l1DSk9pCOuYrRCzasJt-KIUEFNxl8lT",
+   "archiveUrl": "https://archive.org/details/industrial-maintenance-mechanics"
+  },
+  {
+   "n": 140,
+   "code": "CMS0710",
+   "name": "الإنتاجية الميكانيكية - خيار التشغيل",
+   "driveUrl": "https://drive.google.com/drive/folders/1toHYp9Bx1ANXehTgcm6tWkWzcqLNMeBR",
+   "archiveUrl": "https://archive.org/details/mechanical-production-machining"
+  },
+  {
+   "n": 141,
+   "code": "CMS0712",
+   "name": "السباكة",
+   "driveUrl": "https://drive.google.com/drive/folders/1VmxnFzkjOW4Im5pttGXmW7Mw2SP6lTTO",
+   "archiveUrl": ""
+  },
+  {
+   "n": 142,
+   "code": "CMS0713",
+   "name": "الصيانة الصناعية في التصنيع الميكانيكي",
+   "driveUrl": "https://drive.google.com/drive/folders/116aWPQtcA3dUZKskXDitwsKZeogqVCwE",
+   "archiveUrl": ""
+  },
+  {
+   "n": 143,
+   "code": "CMS0716",
+   "name": "الإنتاجية الميكانيكية - خيار التشغيل",
+   "driveUrl": "https://drive.google.com/drive/folders/1nrByC56rymmkc8FX_tdfVDMOon3IeFTt",
+   "archiveUrl": ""
+  },
+  {
+   "n": 144,
+   "code": "CMS0717",
+   "name": "سباكة السبائك المصبوبة",
+   "driveUrl": "https://drive.google.com/drive/folders/1Iq8fsXcXUq_Oq4OVj1LbNmPIs-DMk5VU",
+   "archiveUrl": ""
+  },
+  {
+   "n": 145,
+   "code": "CMS1201",
+   "name": "التشغيل الميكانيكي",
+   "driveUrl": "https://drive.google.com/drive/folders/19Owo1EqC9dGslQXa9ll1JslJEehWJyHZ",
+   "archiveUrl": "https://archive.org/details/mechanical-machining"
+  },
+  {
+   "n": 146,
+   "code": "CMS1202",
+   "name": "التجليخ",
+   "driveUrl": "https://drive.google.com/drive/folders/1LJzxyJZ13_xH9HNfkiqSqTERIEPdKx5c",
+   "archiveUrl": "https://archive.org/details/grinding-lessons"
+  },
+  {
+   "n": 147,
+   "code": "CMS1203",
+   "name": "التشغيل على مخرطة ذات تحكم رقمي",
+   "driveUrl": "https://drive.google.com/drive/folders/13Ismv6buez5ECwRJnggsU7MSLsW9AFQT",
+   "archiveUrl": "https://archive.org/details/cnc-lathe-operation"
+  },
+  {
+   "n": 148,
+   "code": "CMS14",
+   "name": "صيانة الأنظمة الميكانيكية",
+   "driveUrl": "https://drive.google.com/drive/folders/10CVzt-dLEE5CPjDJQi8pvXy1LPMC4Zic",
+   "archiveUrl": ""
+  },
+  {
+   "n": 149,
+   "code": "CMS1901",
+   "name": "معالجة المواد",
+   "driveUrl": "https://drive.google.com/drive/folders/15bjO8b4OpYDK3koPjlxZ2Vs4BGHHYRcs",
+   "archiveUrl": ""
+  },
+  {
+   "n": 150,
+   "code": "CPX0702",
+   "name": "تنجيد السيارات والأثاث",
+   "driveUrl": "https://drive.google.com/drive/folders/1Jqw5I6eV-UA4shSncabOfUwV5FIo7Ice",
+   "archiveUrl": "https://archive.org/details/automotive-furniture-upholstery"
+  },
+  {
+   "n": 151,
+   "code": "CPX0703",
+   "name": "التشغيل على الآلات الميكانيكية في الدباغة",
+   "driveUrl": "https://drive.google.com/drive/folders/1y4wpGVd6cEEONsDG4Y0ALygvo8KE5BxB",
+   "archiveUrl": ""
+  },
+  {
+   "n": 152,
+   "code": "CPX0704",
+   "name": "الصناعة الجلدية",
+   "driveUrl": "https://drive.google.com/drive/folders/1qH9VzRBAx1D2X5jpkplw4mrCZhSnOsT3",
+   "archiveUrl": "https://archive.org/details/leather-industry"
+  },
+  {
+   "n": 153,
+   "code": "CPX0705",
+   "name": "مشغل محضر في الدباغة",
+   "driveUrl": "https://drive.google.com/drive/folders/1dmMQGUgZC6-rEONQfwWY-NugDSEpzOCs",
+   "archiveUrl": "https://archive.org/details/tannery-preparation-operator"
+  },
+  {
+   "n": 154,
+   "code": "CPX0706",
+   "name": "الدباغة",
+   "driveUrl": "https://drive.google.com/drive/folders/1XRPcec_6Jr0W9OPYi31E4x0w5D-z8U0Z",
+   "archiveUrl": ""
+  },
+  {
+   "n": 155,
+   "code": "CPX0708",
+   "name": "إنتاجية الأحذية",
+   "driveUrl": "https://drive.google.com/drive/folders/1uXDUYaBmZ20k9YIpcW_99ureaHka1z1k",
+   "archiveUrl": ""
+  },
+  {
+   "n": 156,
+   "code": "CPX1201",
+   "name": "القص والتحضير في الأحذية والصناعات الجلدية",
+   "driveUrl": "https://drive.google.com/drive/folders/1mwvM6kbMJLuIVNMYaoUZXobD184oLX9u",
+   "archiveUrl": "https://archive.org/details/footwear-leather-cutting"
+  },
+  {
+   "n": 157,
+   "code": "ELE01Q",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1D40mDGDW-DL6AmunrNdsAzfSJyEBcpC3",
+   "archiveUrl": ""
+  },
+  {
+   "n": 158,
+   "code": "ELE0701",
+   "name": "كهرباء السيارات",
+   "driveUrl": "https://drive.google.com/drive/folders/1H6TvQ6rPwhjR9xXt3LUoYT7A_Z4szB5V",
+   "archiveUrl": "https://archive.org/details/automotive-electricity"
+  },
+  {
+   "n": 159,
+   "code": "ELE0702",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1mbD0aaeoxEqCn5cIvvf5k3d-aBPs3jjm",
+   "archiveUrl": ""
+  },
+  {
+   "n": 160,
+   "code": "ELE0703",
+   "name": "كهرباء المباني",
+   "driveUrl": "https://drive.google.com/drive/folders/1qr-AyJL2XJ8AwNXM0HPWEWr4qJRsatqy",
+   "archiveUrl": ""
+  },
+  {
+   "n": 161,
+   "code": "ELE0704",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1tOR3igLUwfMjKgsyFN1nuD93eb7pg-Pp",
+   "archiveUrl": ""
+  },
+  {
+   "n": 162,
+   "code": "ELE0705",
+   "name": "الكهروميكانيك",
+   "driveUrl": "https://drive.google.com/drive/folders/17DparTBXNLKUdg6F0tyv0r1AUL5S6OzA",
+   "archiveUrl": ""
+  },
+  {
+   "n": 163,
+   "code": "ELE0706",
+   "name": "إصلاح الأجهزة الكهرومنزلية",
+   "driveUrl": "https://drive.google.com/drive/folders/163Yoj790rBbqqQO-3X1zZHF8tG5m7R0c",
+   "archiveUrl": ""
+  },
+  {
+   "n": 164,
+   "code": "ELE0708",
+   "name": "الكهروتقنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1mMWUcgyllTkT-pdGT-bxqQniPoHmYZ8l",
+   "archiveUrl": ""
+  },
+  {
+   "n": 165,
+   "code": "ELE0711",
+   "name": "صيانة المصاعد",
+   "driveUrl": "https://drive.google.com/drive/folders/1bwxUqxC3q_pmvLiHtvQW7X_lxBxjO9tH",
+   "archiveUrl": ""
+  },
+  {
+   "n": 166,
+   "code": "ELE0712",
+   "name": "الكهروتقنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1slRk8AEL9YBJxlZMlXJk3bMEvya2-Ft_",
+   "archiveUrl": ""
+  },
+  {
+   "n": 167,
+   "code": "ELE0713",
+   "name": "الصيانة الصناعية",
+   "driveUrl": "https://drive.google.com/drive/folders/1rx1P0oLWnhUHLgWWS1R_enK0n5EYj_7B",
+   "archiveUrl": ""
+  },
+  {
+   "n": 168,
+   "code": "ELE0718",
+   "name": "الإلكترونيك الصناعي",
+   "driveUrl": "https://drive.google.com/drive/folders/1KnnHdStmAP2ctVVJ9cj_NAjT4ff15deD",
+   "archiveUrl": ""
+  },
+  {
+   "n": 169,
+   "code": "ELE0719",
+   "name": "الأتمتة والتنظيم",
+   "driveUrl": "https://drive.google.com/drive/folders/1ZIDcSSUi9gstrA1kfgTk7e7WTT4qjhOf",
+   "archiveUrl": ""
+  },
+  {
+   "n": 170,
+   "code": "ELE1204",
+   "name": "التبريد والتكييف",
+   "driveUrl": "https://drive.google.com/drive/folders/1O2KEKfgi7X4X9z_P3dU2wYveObk8c_T6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 171,
+   "code": "ELE1207",
+   "name": "تركيب وصيانة الألواح الشمسية الكهروضوئية",
+   "driveUrl": "https://drive.google.com/drive/folders/1pulcFLwzWvMgms-JHBnnpf_6Ij9Ny21Q",
+   "archiveUrl": "https://archive.org/details/solar-pv-installation"
+  },
+  {
+   "n": 172,
+   "code": "ELE1209",
+   "name": "صيانة الأنظمة الميكانيكية المؤتمتة",
+   "driveUrl": "https://drive.google.com/drive/folders/1044jblifTOlDfNrFUDcD0ohoKiXDvWa2",
+   "archiveUrl": ""
+  },
+  {
+   "n": 173,
+   "code": "ELE1210",
+   "name": "تركيب وإصلاح الأجهزة الكهرومنزلية",
+   "driveUrl": "https://drive.google.com/drive/folders/1M1I6TLdqH0F4rj0M9mwW0BJ7CWARkhJ9",
+   "archiveUrl": ""
+  },
+  {
+   "n": 174,
+   "code": "ELE1801",
+   "name": "تركيب وصيانة أنظمة الإنذار والمراقبة بالفيديو",
+   "driveUrl": "https://drive.google.com/drive/folders/1Up2QCbOFhZ874K3KCjHp95_UasKtPsGn",
+   "archiveUrl": ""
+  },
+  {
+   "n": 175,
+   "code": "HRT0701",
+   "name": "الحلويات",
+   "driveUrl": "https://drive.google.com/drive/folders/1LE23SsQQkqi17e192PUL5JC9cjpqVGr5",
+   "archiveUrl": "https://archive.org/details/pastry-making"
+  },
+  {
+   "n": 176,
+   "code": "HRT0702",
+   "name": "الخبز والمعجنات",
+   "driveUrl": "https://drive.google.com/drive/folders/1239DPn1d1LESoMdAF1mY0nJ9LJ9g35nw",
+   "archiveUrl": "https://archive.org/details/bread-baking"
+  },
+  {
+   "n": 177,
+   "code": "HRT0703",
+   "name": "المطبخ التقليدي",
+   "driveUrl": "https://drive.google.com/drive/folders/1TIyWl2cEgO3WZCtGC3ASmCBCgJlsJ_IU",
+   "archiveUrl": "https://archive.org/details/traditional-cuisine"
+  },
+  {
+   "n": 178,
+   "code": "HRT0704",
+   "name": "المطاعم - خيار مطبخ المؤسسات الجماعية",
+   "driveUrl": "https://drive.google.com/drive/folders/1U3tLhdfIEv7Nc40TDwd4mgsN2uu_zClq",
+   "archiveUrl": ""
+  },
+  {
+   "n": 179,
+   "code": "HRT0707",
+   "name": "الفندقة - خيار الاستقبال",
+   "driveUrl": "https://drive.google.com/drive/folders/1_YuGySy-hlf9MzFKkAWmLMzF6rLjzz4h",
+   "archiveUrl": "https://archive.org/details/hotel-reception"
+  },
+  {
+   "n": 180,
+   "code": "HRT0708",
+   "name": "وكالة الأسفار",
+   "driveUrl": "https://drive.google.com/drive/folders/1_9d2Xd0z6m2P5VU-ExTfbP25fLYs75jr",
+   "archiveUrl": ""
+  },
+  {
+   "n": 181,
+   "code": "HRT0709",
+   "name": "الفندقة - خيار الاستقبال",
+   "driveUrl": "https://drive.google.com/drive/folders/1h4DuoBF5lIWC2sUjsQwovDgaxP8mqFEn",
+   "archiveUrl": ""
+  },
+  {
+   "n": 182,
+   "code": "HRT1201",
+   "name": "الجزارة الفندقية",
+   "driveUrl": "https://drive.google.com/drive/folders/17m4z0mauJeBqdn3_fC5Q5yiURinbakMx",
+   "archiveUrl": "https://archive.org/details/hotel-butchery"
+  },
+  {
+   "n": 183,
+   "code": "HRT1801",
+   "name": "الفندقة والمطاعم - خيار خدمة المقهى",
+   "driveUrl": "https://drive.google.com/drive/folders/1vl-cRwU4TccnzKBMmSebk-ri6QDxqG33",
+   "archiveUrl": "https://archive.org/details/cafe-service"
+  },
+  {
+   "n": 184,
+   "code": "HRT1803",
+   "name": "الفندقة والمطاعم - خيار الإنتاج الطهوي",
+   "driveUrl": "https://drive.google.com/drive/folders/1iZ8hqE5iHTYwfmS3ebnixFpmdwD7jcZA",
+   "archiveUrl": ""
+  },
+  {
+   "n": 185,
+   "code": "HRT1804",
+   "name": "خدمة المائدة",
+   "driveUrl": "https://drive.google.com/drive/folders/17Cd1jZuz5_VoyF7QCvMJ_XtLmMXmjioa",
+   "archiveUrl": ""
+  },
+  {
+   "n": 186,
+   "code": "HRT1805",
+   "name": "فنون المائدة والخدمة",
+   "driveUrl": "https://drive.google.com/drive/folders/1BZ2-z0oqVu2FdUN7KFk9ghGtWRoCvnSt",
+   "archiveUrl": ""
+  },
+  {
+   "n": 187,
+   "code": "HRT1810",
+   "name": "الفندقة - خيار الاستقبال",
+   "driveUrl": "https://drive.google.com/drive/folders/1X-H-hwzopuihRgIkOD8oBCETyyrnAV-h",
+   "archiveUrl": ""
+  },
+  {
+   "n": 188,
+   "code": "IAA0701",
+   "name": "تحضير المشروبات والمعلبات",
+   "driveUrl": "https://drive.google.com/drive/folders/1xNuMRz3PGytaWLSPcnIl_l4T7HWVKXAh",
+   "archiveUrl": "https://archive.org/details/beverages-preserves"
+  },
+  {
+   "n": 189,
+   "code": "IAA0702",
+   "name": "إنتاج زيت الزيتون",
+   "driveUrl": "https://drive.google.com/drive/folders/1SurXuKHShcrgxCU4azX4RB6pxIXShk1I",
+   "archiveUrl": "https://archive.org/details/olive-oil-production"
+  },
+  {
+   "n": 190,
+   "code": "IAA0703",
+   "name": "تحضير المواد الدسمة",
+   "driveUrl": "https://drive.google.com/drive/folders/1TK4vFyCGdiBdTnkONGYrDPf8oI5uoyhm",
+   "archiveUrl": "https://archive.org/details/fats-preparation"
+  },
+  {
+   "n": 191,
+   "code": "IAA0704",
+   "name": "تحضير الحلويات والشوكولاتة والبسكويت",
+   "driveUrl": "https://drive.google.com/drive/folders/1pDd4SZ84KIWozu0l8Q7-90uWSYgbb7OZ",
+   "archiveUrl": "https://archive.org/details/confectionery-chocolate-biscuits"
+  },
+  {
+   "n": 192,
+   "code": "IAA0705",
+   "name": "الجزارة والمنتجات اللحمية",
+   "driveUrl": "https://drive.google.com/drive/folders/1aT7PpZ2eFhmBmonbqSAeqtnHSTK-Enbf",
+   "archiveUrl": "https://archive.org/details/butchery-meat-products"
+  },
+  {
+   "n": 193,
+   "code": "IAA0705PEAPP",
+   "name": "جزارة ومنتجات اللحوم",
+   "driveUrl": "https://drive.google.com/drive/folders/1RTEi4uwsosfUl17sj3QO5-UfcKAVgFQL",
+   "archiveUrl": ""
+  },
+  {
+   "n": 194,
+   "code": "IAA0706",
+   "name": "تحويل التمر",
+   "driveUrl": "https://drive.google.com/drive/folders/1LyLtg8OnRK-_0NZlwhQuJGxMigaZVR7N",
+   "archiveUrl": "https://archive.org/details/date-processing"
+  },
+  {
+   "n": 195,
+   "code": "IAA0708",
+   "name": "إنتاج وتكرير الزيوت الغذائية",
+   "driveUrl": "https://drive.google.com/drive/folders/1fLSdGRNSOafjAoSZg-BcaB_d5I1K5JaE",
+   "archiveUrl": "https://archive.org/details/edible-oil-refining"
+  },
+  {
+   "n": 196,
+   "code": "IAA0710",
+   "name": "مراقبة وتعبئة المنتجات اللبنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1XKDFpbDdA_-4tNU2GHITB0kyauA2MPTE",
+   "archiveUrl": ""
+  },
+  {
+   "n": 197,
+   "code": "IAA0711",
+   "name": "إنتاج المشروبات والمعلبات",
+   "driveUrl": "https://drive.google.com/drive/folders/14rq_KI0j_64tIVfriTsYnLrtbhDjeNh_",
+   "archiveUrl": "https://archive.org/details/beverages-canning"
+  },
+  {
+   "n": 198,
+   "code": "IAA0712",
+   "name": "تحويل الحبوب",
+   "driveUrl": "https://drive.google.com/drive/folders/19Uak9tQDTKcQ7_ztfesVtn3GuW0B6TW7",
+   "archiveUrl": "https://archive.org/details/grain-processing"
+  },
+  {
+   "n": 199,
+   "code": "IAA0713",
+   "name": "مراقبة الجودة في الصناعات الغذائية",
+   "driveUrl": "https://drive.google.com/drive/folders/1DBvYSFBE4qObBpDJtI64Q4fFfN6-xuSi",
+   "archiveUrl": ""
+  },
+  {
+   "n": 200,
+   "code": "IAA0714",
+   "name": "إنتاج المواد الدسمة",
+   "driveUrl": "https://drive.google.com/drive/folders/1a-qqB6EqtdpiAA9ynbWxr9B9zYDrfhMC",
+   "archiveUrl": ""
+  },
+  {
+   "n": 201,
+   "code": "IAA1201",
+   "name": "تكنولوجيا الحلويات والشوكولاتة والبسكويت",
+   "driveUrl": "https://drive.google.com/drive/folders/1MDRisE9SvWQRIymym76S46DCBhkavIoP",
+   "archiveUrl": ""
+  },
+  {
+   "n": 202,
+   "code": "IAA1801",
+   "name": "التعبئة والتغليف للمنتجات الغذائية",
+   "driveUrl": "https://drive.google.com/drive/folders/1TYs7Lh0OmPscA-JFCniGmHl2oSi7U1Rb",
+   "archiveUrl": "https://archive.org/details/food-packaging-lessons"
+  },
+  {
+   "n": 203,
+   "code": "IAA1803",
+   "name": "تحويل اللحوم",
+   "driveUrl": "https://drive.google.com/drive/folders/1AVUKN5L5P4PecLUzwGAEGwuiVRoJzHLe",
+   "archiveUrl": "https://archive.org/details/meat-processing"
+  },
+  {
+   "n": 204,
+   "code": "INF0705PE",
+   "name": "إعلام آلي - خيار مطور ويب ووسائط متعددة",
+   "driveUrl": "https://drive.google.com/drive/folders/154HKY9PL_lhtcKScCfysApumcIJy8Pkv",
+   "archiveUrl": "https://archive.org/details/inf0705pe"
+  },
+  {
+   "n": 205,
+   "code": "INP1201",
+   "name": "الحفر النفطي",
+   "driveUrl": "https://drive.google.com/drive/folders/1tQrkosSuK8gZMLFhk_DPB307guzHZi3M",
+   "archiveUrl": ""
+  },
+  {
+   "n": 206,
+   "code": "INP1202",
+   "name": "ميكانيكي الحفر",
+   "driveUrl": "https://drive.google.com/drive/folders/1XETVbyc-QptRIq4KwThWdHl1J8dvge6d",
+   "archiveUrl": ""
+  },
+  {
+   "n": 207,
+   "code": "INP1801",
+   "name": "الحفر النفطي",
+   "driveUrl": "https://drive.google.com/drive/folders/1GqC8jc_ghuifVg1sluD-eRN8YHxEDD_I",
+   "archiveUrl": ""
+  },
+  {
+   "n": 208,
+   "code": "INP1802",
+   "name": "ميكانيكي الآبار",
+   "driveUrl": "https://drive.google.com/drive/folders/1k4TzpGNKjegIby_HjHC51YOFs3736kHZ",
+   "archiveUrl": "https://archive.org/details/well-mechanic"
+  },
+  {
+   "n": 209,
+   "code": "INP1803",
+   "name": "تقني القياسات",
+   "driveUrl": "https://drive.google.com/drive/folders/1HSLSt6yZFrSdJpnLttcsDGnk4UFGZfw0",
+   "archiveUrl": ""
+  },
+  {
+   "n": 210,
+   "code": "INP1804",
+   "name": "الأجهزة والقياس الصناعي",
+   "driveUrl": "https://drive.google.com/drive/folders/18cRHPkuq8ftfYZc-PGJHCMorEovmM-x6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 211,
+   "code": "INT00",
+   "name": "تطوير الويب والهاتف المحمول",
+   "driveUrl": "https://drive.google.com/drive/folders/1r7ofFW3-_EMQP2vgIYCE9qj8UIz3YFZ6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 212,
+   "code": "INT04QPE",
+   "name": "إنشاء مواقع ويب ثابتة وديناميكية",
+   "driveUrl": "https://drive.google.com/drive/folders/1uf83Vgd_seGBCh31TImGBb0udje9bVTp",
+   "archiveUrl": "https://archive.org/details/int04qpe"
+  },
+  {
+   "n": 213,
+   "code": "INT05QPE",
+   "name": "النشر المكتبي",
+   "driveUrl": "https://drive.google.com/drive/folders/1zh4pPBMUMcDZ2In0X4sY93OiVjIfOHXK",
+   "archiveUrl": "https://archive.org/details/int05qpe"
+  },
+  {
+   "n": 214,
+   "code": "INT06QPE",
+   "name": "قواعد البيانات - أكسس",
+   "driveUrl": "https://drive.google.com/drive/folders/1bgDfnkRpV8_vpkHr4TZe9M3XNWF5LkJm",
+   "archiveUrl": "https://archive.org/details/int06qpe"
+  },
+  {
+   "n": 215,
+   "code": "INT0701",
+   "name": "استغلال المعلوماتية",
+   "driveUrl": "https://drive.google.com/drive/folders/19XJzByroBs3JjM3R6JVBsWkQTzeOVpRI",
+   "archiveUrl": ""
+  },
+  {
+   "n": 216,
+   "code": "INT0701P",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1cfu1R6L2DRrhUC11D88oKN-1viF9awiL",
+   "archiveUrl": ""
+  },
+  {
+   "n": 217,
+   "code": "INT0703",
+   "name": "المعلوماتية - خيار قواعد البيانات",
+   "driveUrl": "https://drive.google.com/drive/folders/1yN7LNibyHOjH3GqaHVs60qh-4-5m_t7h",
+   "archiveUrl": ""
+  },
+  {
+   "n": 218,
+   "code": "INT0703P",
+   "name": "تقني سامي خيار قاعدة بيانات",
+   "driveUrl": "https://drive.google.com/drive/folders/1yYQtYUzt9ZxbhxOY-qsQI76koFqSAtfx",
+   "archiveUrl": ""
+  },
+  {
+   "n": 219,
+   "code": "INT0703PE",
+   "name": "قواعد البيانات",
+   "driveUrl": "https://drive.google.com/drive/folders/1VQ9P62fWQnxgNX-2OREtZWkb9uamvl2b",
+   "archiveUrl": "https://archive.org/details/int0703pe"
+  },
+  {
+   "n": 220,
+   "code": "INT0705",
+   "name": "إدارة وأمن الشبكات المعلوماتية",
+   "driveUrl": "https://drive.google.com/drive/folders/1OKr0hKRzYFVwaV86Biqs43gzTfG5dicF",
+   "archiveUrl": ""
+  },
+  {
+   "n": 221,
+   "code": "INT0725",
+   "name": "عالم بيانات",
+   "driveUrl": "https://drive.google.com/drive/folders/1wcrbQeTKFNcbBsPyS40Eh11SWYfhfnAd",
+   "archiveUrl": "https://archive.org/details/int0725"
+  },
+  {
+   "n": 222,
+   "code": "INT1201",
+   "name": "إصلاح الهواتف الثابتة والمحمولة",
+   "driveUrl": "https://drive.google.com/drive/folders/1a1wPimquRcoAIBh4zJE5UJHexaT-MOig",
+   "archiveUrl": "https://archive.org/details/phone-repair-lessons"
+  },
+  {
+   "n": 223,
+   "code": "INT1202",
+   "name": "تشغيل الحاسوب الصغير",
+   "driveUrl": "https://drive.google.com/drive/folders/1GgHXBeCjQqhvwkjYLeGCVrC7IZiMu9N6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 224,
+   "code": "INT1202PE",
+   "name": "مشغّل الإعلام الآلي المصغر",
+   "driveUrl": "https://drive.google.com/drive/folders/1DyeBTZXOWAOInqdpTU0bm752D8_o8ITc",
+   "archiveUrl": "https://archive.org/details/int1202pe"
+  },
+  {
+   "n": 225,
+   "code": "INT1204",
+   "name": "البرمجة المعلوماتية",
+   "driveUrl": "https://drive.google.com/drive/folders/1vNyAnGUi-B6ErWwmNbNrQ7cvB_IF536U",
+   "archiveUrl": ""
+  },
+  {
+   "n": 226,
+   "code": "INT1204PEAR",
+   "name": "تقني برمجة",
+   "driveUrl": "https://drive.google.com/drive/folders/16CZqP-Z9RLWaFDRQFWgAdqqj3IpENUQ6",
+   "archiveUrl": "https://archive.org/details/int1204pear"
+  },
+  {
+   "n": 227,
+   "code": "INT1205",
+   "name": "المعلوماتية التسييرية",
+   "driveUrl": "https://drive.google.com/drive/folders/1_vYhzWZ8W2ytV9l8w4miJnm0Ev7UC0qZ",
+   "archiveUrl": ""
+  },
+  {
+   "n": 228,
+   "code": "INT1205PE",
+   "name": "الإعلام الآلي للتسيير",
+   "driveUrl": "https://drive.google.com/drive/folders/1mgXFhBGvdwYCqapk6r7CcXAtIcw63Wcl",
+   "archiveUrl": "https://archive.org/details/int1205pe"
+  },
+  {
+   "n": 229,
+   "code": "INT1206",
+   "name": "تركيب شبكات الاتصالات",
+   "driveUrl": "https://drive.google.com/drive/folders/1key9UciylEt8WcF6SnwgOVy91lHfGL6P",
+   "archiveUrl": ""
+  },
+  {
+   "n": 230,
+   "code": "INT1207",
+   "name": "الاتصالات السلكية واللاسلكية",
+   "driveUrl": "https://drive.google.com/drive/folders/1-q4Lxdyow9hcoLHbw0LA_KlF0XTL4z2z",
+   "archiveUrl": ""
+  },
+  {
+   "n": 231,
+   "code": "INT1208",
+   "name": "تركيب الألياف البصرية",
+   "driveUrl": "https://drive.google.com/drive/folders/1qhNi0g-vAcemW2kHZbdzP31rmbLo-KMy",
+   "archiveUrl": ""
+  },
+  {
+   "n": 232,
+   "code": "INT1208PEAPP",
+   "name": "تركيب الألياف البصرية",
+   "driveUrl": "https://drive.google.com/drive/folders/1-hQdHEwEl8W2qj3Vj5Ly17yelGD0_wR7",
+   "archiveUrl": "https://archive.org/details/int1208peapp"
+  },
+  {
+   "n": 233,
+   "code": "INT1702PE",
+   "name": "الاتصالات الراديوية",
+   "driveUrl": "https://drive.google.com/drive/folders/19WsGBt5m045xq7FiaAQVOaOy3-Mt6zJ0",
+   "archiveUrl": "https://archive.org/details/int1702pe"
+  },
+  {
+   "n": 234,
+   "code": "INT1704PE",
+   "name": "إدارة الحوسبة السحابية والافتراضية",
+   "driveUrl": "https://drive.google.com/drive/folders/1hddjc1_TzBlbssGRZrxaAJVNBHU244g6",
+   "archiveUrl": "https://archive.org/details/int1704pe"
+  },
+  {
+   "n": 235,
+   "code": "INT1705PE",
+   "name": "إدارة مركز البيانات",
+   "driveUrl": "https://drive.google.com/drive/folders/1Tslock1826rL4cRXZcbE-SLcbHRNpk_k",
+   "archiveUrl": "https://archive.org/details/int1705pe"
+  },
+  {
+   "n": 236,
+   "code": "INT1801PE",
+   "name": "الأنظمة الرقمية - خيار الإعلام الآلي والشبكات",
+   "driveUrl": "https://drive.google.com/drive/folders/14oDdnmu9Z4-LIDFsOF0xquJShAxmi4eA",
+   "archiveUrl": "https://archive.org/details/int1801pe"
+  },
+  {
+   "n": 237,
+   "code": "INT2201PE",
+   "name": "مطور ويب وموبايل",
+   "driveUrl": "https://drive.google.com/drive/folders/1gUcUe1Z-ywDR1u9wO0nOlBtVOrNjpjx6",
+   "archiveUrl": "https://archive.org/details/int2201pe-v2"
+  },
+  {
+   "n": 238,
+   "code": "INT2201PEAPP",
+   "name": "مطور ويب وموبايل",
+   "driveUrl": "https://drive.google.com/drive/folders/1ccEiNYGX16bgjbNjMqG7gmjAyDbBZb8a",
+   "archiveUrl": "https://archive.org/details/int2201peapp-v2"
+  },
+  {
+   "n": 239,
+   "code": "INT2401",
+   "name": "الأمن السيبراني",
+   "driveUrl": "https://drive.google.com/drive/folders/1P30E2rApMS64cOcO-VJvADDQiqX-9WT4",
+   "archiveUrl": "https://archive.org/details/int2401"
+  },
+  {
+   "n": 240,
+   "code": "INT2502",
+   "name": "مبرمج تطبيقات الموبايل",
+   "driveUrl": "https://drive.google.com/drive/folders/1wsOSbFt20KzRKHyYM6G5SZLGVrI8OFIu",
+   "archiveUrl": "https://archive.org/details/int2502"
+  },
+  {
+   "n": 241,
+   "code": "INT2506PEAPP",
+   "name": "تطوير الواقع الممتد والميتافيرس",
+   "driveUrl": "https://drive.google.com/drive/folders/1-hVLsh3gVKfdjM2LhsKp_mWQu-Ff1bmz",
+   "archiveUrl": "https://archive.org/details/int2506peapp"
+  },
+  {
+   "n": 242,
+   "code": "MEE0000",
+   "name": "استغلال محطات تحلية مياه البحر",
+   "driveUrl": "https://drive.google.com/drive/folders/1yNOrJEJFMAOCDvA8WsmD9rx1_oBB7K6U",
+   "archiveUrl": ""
+  },
+  {
+   "n": 243,
+   "code": "MEE0701",
+   "name": "صيانة شبكات التطهير",
+   "driveUrl": "https://drive.google.com/drive/folders/1u8tJdB0cIBl4grs-voUERJijbCszicn7",
+   "archiveUrl": "https://archive.org/details/sewer-network-maintenance"
+  },
+  {
+   "n": 244,
+   "code": "MEE0702",
+   "name": "صيانة شبكات توزيع مياه الشرب",
+   "driveUrl": "https://drive.google.com/drive/folders/1gNbyAc5HNA7SecDF564C7c2bvWcmm9Ac",
+   "archiveUrl": "https://archive.org/details/drinking-water-network-maintenance"
+  },
+  {
+   "n": 245,
+   "code": "MEE0704",
+   "name": "تزويد بمياه الشرب",
+   "driveUrl": "https://drive.google.com/drive/folders/19wYRzWjMeYTYtXe2cqnnoFKk7TqYtcvR",
+   "archiveUrl": ""
+  },
+  {
+   "n": 246,
+   "code": "MEE0705",
+   "name": "استغلال أنظمة مياه الشرب",
+   "driveUrl": "https://drive.google.com/drive/folders/1NUKronA4XSgETU3L55HH8ShbQr28QW-O",
+   "archiveUrl": ""
+  },
+  {
+   "n": 247,
+   "code": "MEE0706",
+   "name": "استغلال وصيانة أنظمة التطهير",
+   "driveUrl": "https://drive.google.com/drive/folders/1lrjZcKvb-jsWh8GcevH8E3wFXarVkaV6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 248,
+   "code": "MEE0707",
+   "name": "استغلال محطات معالجة المياه",
+   "driveUrl": "https://drive.google.com/drive/folders/1rcQMP-VjvfLpLY9SiOWcPKpkzsxwwLSp",
+   "archiveUrl": ""
+  },
+  {
+   "n": 249,
+   "code": "MEE0708",
+   "name": "معالجة المياه",
+   "driveUrl": "https://drive.google.com/drive/folders/1hYjKCy-zQMNWcrcpc3zvXCuTY2Vl4dA0",
+   "archiveUrl": ""
+  },
+  {
+   "n": 250,
+   "code": "MEE0710",
+   "name": "تسيير ورسكلة النفايات",
+   "driveUrl": "https://drive.google.com/drive/folders/1MTaRHsaj9XqJViVUKOx2-gYk0GmOAYrf",
+   "archiveUrl": ""
+  },
+  {
+   "n": 251,
+   "code": "MEE1201",
+   "name": "تركيب القنوات",
+   "driveUrl": "https://drive.google.com/drive/folders/17RY8UGSXHSqkX1NoDp_3I3qUCtBgT43J",
+   "archiveUrl": ""
+  },
+  {
+   "n": 252,
+   "code": "MEE1202",
+   "name": "صيانة المسابح",
+   "driveUrl": "https://drive.google.com/drive/folders/1G3mbEhl0Ji6odkK5a61mBhRyC_mFUAhx",
+   "archiveUrl": "https://archive.org/details/swimming-pool-maintenance"
+  },
+  {
+   "n": 253,
+   "code": "MEE1801",
+   "name": "تأهيل منشآت التطهير",
+   "driveUrl": "https://drive.google.com/drive/folders/1FE0E4xocN0vZGPA9q9rrW_myyaqudcae",
+   "archiveUrl": ""
+  },
+  {
+   "n": 254,
+   "code": "MEE1803",
+   "name": "جمع وفرز النفايات",
+   "driveUrl": "https://drive.google.com/drive/folders/1qKQ3w0y15xjzG7MMTXha7_uno5hdqmEh",
+   "archiveUrl": "https://archive.org/details/waste-collection-sorting"
+  },
+  {
+   "n": 255,
+   "code": "MEE1804",
+   "name": "التطهير وجمع النفايات السائلة الخاصة",
+   "driveUrl": "https://drive.google.com/drive/folders/1Kis6VYuy3HVHuDcHCFU7MFrHw_Ew7mQV",
+   "archiveUrl": "https://archive.org/details/special-liquid-waste-collection"
+  },
+  {
+   "n": 256,
+   "code": "MEE1805",
+   "name": "معالجة النفايات",
+   "driveUrl": "https://drive.google.com/drive/folders/1Ytp-iSRtjZB32qdhJu3X9BLq4HC4HU3k",
+   "archiveUrl": ""
+  },
+  {
+   "n": 257,
+   "code": "MEE1902",
+   "name": "تسيير النفايات الخطرة",
+   "driveUrl": "https://drive.google.com/drive/folders/10JtUQPRs44Waqf5eBplaF87Wp7d-zVNu",
+   "archiveUrl": "https://archive.org/details/hazardous-waste-management"
+  },
+  {
+   "n": 258,
+   "code": "MEE1903",
+   "name": "تأهيل وصيانة المنشآت الهيدروتقنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1syzZjPcqIiKayf60cRC5rsLeUxtpMxyY",
+   "archiveUrl": ""
+  },
+  {
+   "n": 259,
+   "code": "MEE1904",
+   "name": "محطة التصفية",
+   "driveUrl": "https://drive.google.com/drive/folders/187dDXPWCrNr9PYbgGUv2PA2sMMFw--qI",
+   "archiveUrl": ""
+  },
+  {
+   "n": 260,
+   "code": "MEE1905",
+   "name": "السقي وتوزيع المياه",
+   "driveUrl": "https://drive.google.com/drive/folders/1_MVurTv7QxkmSh1a4NTchLAA60wzJgub",
+   "archiveUrl": ""
+  },
+  {
+   "n": 261,
+   "code": "MEE1907",
+   "name": "مراقبة المنشآت الهيدروتقنية للسد",
+   "driveUrl": "https://drive.google.com/drive/folders/1hCo0U6m6YZ50kA5p1YJrHhp9zBJYHV73",
+   "archiveUrl": ""
+  },
+  {
+   "n": 262,
+   "code": "MES01Q",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/18ZOkr1hhUvGDTf9ZOIPUue9x4w6a8nae",
+   "archiveUrl": ""
+  },
+  {
+   "n": 263,
+   "code": "MES05Q",
+   "name": "المكياج والمانيكير والباديكير",
+   "driveUrl": "https://drive.google.com/drive/folders/103dIbEPOcvYajU8GMBxoo6ObPc2d6wLC",
+   "archiveUrl": "https://archive.org/details/mes05q"
+  },
+  {
+   "n": 264,
+   "code": "MES0701",
+   "name": "تصفيف الشعر النسائي",
+   "driveUrl": "https://drive.google.com/drive/folders/1fLkLG3URdI_b9ex7lRGeuDE8qnJSi_Mv",
+   "archiveUrl": "https://archive.org/details/women-hair-styling"
+  },
+  {
+   "n": 265,
+   "code": "MES0701PE",
+   "name": "حلاقة النساء",
+   "driveUrl": "https://drive.google.com/drive/folders/11SFJM4eli5G_BmciJCrlvEEJ5Dz6Y3fH",
+   "archiveUrl": "https://archive.org/details/mes0701pe-v2"
+  },
+  {
+   "n": 266,
+   "code": "MES0702",
+   "name": "تصفيف الشعر الرجالي",
+   "driveUrl": "https://drive.google.com/drive/folders/1OM9SVkRBPg-I4I255sWFL4LXA2oPwwKb",
+   "archiveUrl": "https://archive.org/details/mes0702"
+  },
+  {
+   "n": 267,
+   "code": "MES0706",
+   "name": "التجميل والعناية بالأظافر",
+   "driveUrl": "https://drive.google.com/drive/folders/1F3k9mG9EveBHSNCHaHdAQ-gWpuack2d0",
+   "archiveUrl": "https://archive.org/details/beauty-nail-care"
+  },
+  {
+   "n": 268,
+   "code": "MES0706PEAPP",
+   "name": "مكياج ومانيكير",
+   "driveUrl": "https://drive.google.com/drive/folders/1473m2jucKnN5S7pNxEiewpsAHp8chR3N",
+   "archiveUrl": "https://archive.org/details/mes0706peapp-v2"
+  },
+  {
+   "n": 269,
+   "code": "MES0707",
+   "name": "المكياج والمانيكير",
+   "driveUrl": "https://drive.google.com/drive/folders/190bY_Wf2dkQqRBF0vHzjrL3UU22t1nq_",
+   "archiveUrl": ""
+  },
+  {
+   "n": 270,
+   "code": "MES0708",
+   "name": "تربية الأطفال الصغار",
+   "driveUrl": "https://drive.google.com/drive/folders/1nprOLwbwFJIRwbgFyLnwcjnB6cj6dJbD",
+   "archiveUrl": ""
+  },
+  {
+   "n": 271,
+   "code": "MES1202",
+   "name": "مساعِدة الأمومة",
+   "driveUrl": "https://drive.google.com/drive/folders/1sIOFyhxnL8H7f0VxcJUc6QRmVT7PSsb6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 272,
+   "code": "MES1204",
+   "name": "التجميل ومستحضرات التجميل",
+   "driveUrl": "https://drive.google.com/drive/folders/1nCHQaiXBkRHt04tMOZFGsWE9FVaLcDqs",
+   "archiveUrl": ""
+  },
+  {
+   "n": 273,
+   "code": "MME0703",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1jN5O-e6gOXFj2UNNiSrnqeb7zOB3qckL",
+   "archiveUrl": ""
+  },
+  {
+   "n": 274,
+   "code": "MME0705",
+   "name": "ميكانيك وإصلاح قوارب الصيد والترفيه",
+   "driveUrl": "https://drive.google.com/drive/folders/1k4YG4rC1o23V-AkZ5_t0-oC7cR8k5lgD",
+   "archiveUrl": ""
+  },
+  {
+   "n": 275,
+   "code": "MME0706",
+   "name": "قيادة وصيانة آلات الأشغال",
+   "driveUrl": "https://drive.google.com/drive/folders/1uX2PwRyr_XPpaDI1XH0mOfLfKdAYhg1S",
+   "archiveUrl": "https://archive.org/details/earthmoving-machine-operation"
+  },
+  {
+   "n": 276,
+   "code": "MME0709",
+   "name": "ميكانيك وإصلاح السيارات الخفيفة",
+   "driveUrl": "https://drive.google.com/drive/folders/13_m3yyEzuQwHYOEDWM3WCYQjousdBcCr",
+   "archiveUrl": ""
+  },
+  {
+   "n": 277,
+   "code": "MME0710",
+   "name": "ميكانيك وإصلاح الأنظمة الهيدروليكية والهوائية",
+   "driveUrl": "https://drive.google.com/drive/folders/1MLwSNEx-ZvYgVcTiw0xjdtQlLOAJpwcj",
+   "archiveUrl": ""
+  },
+  {
+   "n": 278,
+   "code": "MME0712",
+   "name": "ميكانيك وإصلاح المركبات الصناعية",
+   "driveUrl": "https://drive.google.com/drive/folders/13N57JW5dgR0xydl2W5Xnu-edX2VDrx3-",
+   "archiveUrl": ""
+  },
+  {
+   "n": 279,
+   "code": "MME0713",
+   "name": "صيانة المركبات الخفيفة",
+   "driveUrl": "https://drive.google.com/drive/folders/1mROjMSYVLXGdW_Ll80Kc9YYnBLiG5uo-",
+   "archiveUrl": ""
+  },
+  {
+   "n": 280,
+   "code": "MME0717",
+   "name": "صيانة المركبات الصناعية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ku1inm2M4WKqN8COzyEU78fClSnPsVw6",
+   "archiveUrl": ""
+  },
+  {
+   "n": 281,
+   "code": "MME0719",
+   "name": "صيانة الآلات الزراعية",
+   "driveUrl": "https://drive.google.com/drive/folders/1lFz6syCgmyywlylpZG3RRiOuq2PjRDyX",
+   "archiveUrl": ""
+  },
+  {
+   "n": 282,
+   "code": "MME1201",
+   "name": "التوازي وعيارنة العجلات",
+   "driveUrl": "https://drive.google.com/drive/folders/10PxOJ7kwUSV-Rfhw5GAgzOBThiUhRPVx",
+   "archiveUrl": "https://archive.org/details/wheel-alignment-balancing"
+  },
+  {
+   "n": 283,
+   "code": "MME1202",
+   "name": "قيادة الرافعة الشوكية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ocMzJQKvmdcZ93LhQsI5LQcYKjmX3hrj",
+   "archiveUrl": "https://archive.org/details/forklift-operation"
+  },
+  {
+   "n": 284,
+   "code": "MME1203",
+   "name": "ميكانيك وإصلاح آلات المناجم",
+   "driveUrl": "https://drive.google.com/drive/folders/15BKmbxZFP8vGj0_2kxbdKn5ptDrHFkWB",
+   "archiveUrl": "https://archive.org/details/mining-machinery-mechanics"
+  },
+  {
+   "n": 285,
+   "code": "MME1204",
+   "name": "قيادة الرافعات",
+   "driveUrl": "https://drive.google.com/drive/folders/1Az3QaAStDhl53B_qTxa1i5XeYOpEGDSX",
+   "archiveUrl": ""
+  },
+  {
+   "n": 286,
+   "code": "MME1206",
+   "name": "قيادة محطة الخرسانة",
+   "driveUrl": "https://drive.google.com/drive/folders/1eXN_31FVHQRWfnLMcvPthoc_QwFUFc_x",
+   "archiveUrl": "https://archive.org/details/concrete-plant-operation"
+  },
+  {
+   "n": 287,
+   "code": "MME1207",
+   "name": "إصلاح وصيانة المضخات والتجهيزات الهيدروليكية",
+   "driveUrl": "https://drive.google.com/drive/folders/1WxmVmV5mg4fEy4OUSz9ZU142s7zC-G7j",
+   "archiveUrl": ""
+  },
+  {
+   "n": 288,
+   "code": "MME1802",
+   "name": "قيادة آلات الأشغال الطرقية",
+   "driveUrl": "https://drive.google.com/drive/folders/1hqzvG8sxggbpejHr9eOEZ7mq-_GMPb-Q",
+   "archiveUrl": "https://archive.org/details/road-machinery-operation"
+  },
+  {
+   "n": 289,
+   "code": "MME1803",
+   "name": "ميكاترونيك السيارات",
+   "driveUrl": "https://drive.google.com/drive/folders/1JZkN03VYKvqBfIzik2xXzwOUzr79AynY",
+   "archiveUrl": ""
+  },
+  {
+   "n": 290,
+   "code": "PEC01",
+   "name": "صيد السمك",
+   "driveUrl": "https://drive.google.com/drive/folders/1nKVLHGv01D0TzYM2dHXwq1Sf1a7YGNk3",
+   "archiveUrl": ""
+  },
+  {
+   "n": 291,
+   "code": "TAG0701",
+   "name": "أمين المخزن",
+   "driveUrl": "https://drive.google.com/drive/folders/19jgKIYTRE6FFkxRGxctUq7DwQpthc4sM",
+   "archiveUrl": ""
+  },
+  {
+   "n": 292,
+   "code": "TAG0702",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1cFEzLmeIIb6TBN_TwXEEWqzjQIrNgks4",
+   "archiveUrl": ""
+  },
+  {
+   "n": 293,
+   "code": "TAG0704",
+   "name": "عامل التأمين",
+   "driveUrl": "https://drive.google.com/drive/folders/1tSED3OnUP1gbu_I6Wv4nRVIpXGEfEYUJ",
+   "archiveUrl": "https://archive.org/details/insurance-agent-lessons"
+  },
+  {
+   "n": 294,
+   "code": "TAG0705",
+   "name": "السكرتارية",
+   "driveUrl": "https://drive.google.com/drive/folders/1qdeFvgBoRNaAqRDaVMcSI1E8Cz33PkJa",
+   "archiveUrl": ""
+  },
+  {
+   "n": 295,
+   "code": "TAG0706",
+   "name": "الوكيل التجاري",
+   "driveUrl": "https://drive.google.com/drive/folders/1e8dNiZmSYxFKF6aFAeYrVNfvkEo1SZgC",
+   "archiveUrl": ""
+  },
+  {
+   "n": 296,
+   "code": "TAG0708",
+   "name": "سكرتير الأعمال المكتبية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ugza4Te9GxPG3OfFXlTfvP9cFlRrporj",
+   "archiveUrl": ""
+  },
+  {
+   "n": 297,
+   "code": "TAG0709",
+   "name": "المحاسبة",
+   "driveUrl": "https://drive.google.com/drive/folders/1dHYiDp0KnOhsTC62Bs9zr4ECmPJN4Eso",
+   "archiveUrl": ""
+  },
+  {
+   "n": 298,
+   "code": "TAG0710",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1CwkFB_8zWEOqcDZLtuN3WbaJHXiXnwKe",
+   "archiveUrl": ""
+  },
+  {
+   "n": 299,
+   "code": "TAG0711",
+   "name": "التجارة الدولية",
+   "driveUrl": "https://drive.google.com/drive/folders/13GMNDxF68dx9BEtv4dbjTycLWUilsz6X",
+   "archiveUrl": ""
+  },
+  {
+   "n": 300,
+   "code": "TAG0712",
+   "name": "التسويق",
+   "driveUrl": "https://drive.google.com/drive/folders/1OwLlwKGFLoPEozPUu9Y8e4xChNNrrd6H",
+   "archiveUrl": ""
+  },
+  {
+   "n": 301,
+   "code": "TAG0713",
+   "name": "سكرتير الإدارة",
+   "driveUrl": "https://drive.google.com/drive/folders/1GlRYFe_aaHUHCkscTxtYPtMSEE_cLZhP",
+   "archiveUrl": ""
+  },
+  {
+   "n": 302,
+   "code": "TAG0714",
+   "name": "محاسبة التسيير",
+   "driveUrl": "https://drive.google.com/drive/folders/1x_3_jN6BZii8VXfsRv0410jHvU4ekAqJ",
+   "archiveUrl": ""
+  },
+  {
+   "n": 303,
+   "code": "TAG0715",
+   "name": "الخدمات البنكية",
+   "driveUrl": "https://drive.google.com/drive/folders/1mC2A-d0RhBs2iDVpURGZYnjbmuvPMljc",
+   "archiveUrl": ""
+  },
+  {
+   "n": 304,
+   "code": "TAG0717",
+   "name": "الموارد البشرية",
+   "driveUrl": "https://drive.google.com/drive/folders/1F2DjSp73GPs4DGV9T_o91y4AFCUSpJzH",
+   "archiveUrl": ""
+  },
+  {
+   "n": 305,
+   "code": "TAG1201",
+   "name": "عامل الهاتف والاستقبال",
+   "driveUrl": "https://drive.google.com/drive/folders/18O8wG6hY7REozK2V3eRhTT1JIdSk_-Jq",
+   "archiveUrl": "https://archive.org/details/phone-reception-operator"
+  },
+  {
+   "n": 306,
+   "code": "TAG1203",
+   "name": "عامل إدخال المعطيات",
+   "driveUrl": "https://drive.google.com/drive/folders/1qNxSPwDePzq7Uw-ulH3Fyt8J6Zr6buuK",
+   "archiveUrl": ""
+  },
+  {
+   "n": 307,
+   "code": "TAG1203B",
+   "name": "مستشار البيع",
+   "driveUrl": "https://drive.google.com/drive/folders/1vQy1XlYa4IAMM2kRQX2ZP5aAqD0tsOen",
+   "archiveUrl": "https://archive.org/details/sales-advisor"
+  },
+  {
+   "n": 308,
+   "code": "TAG1204",
+   "name": "مستشار البيع المتقدم",
+   "driveUrl": "https://drive.google.com/drive/folders/1jLJOM73Wc1jg_iKBrNpkXqbmrlncMmr8",
+   "archiveUrl": ""
+  },
+  {
+   "n": 309,
+   "code": "TAG1205",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1aMdRpujMp8aaiMeNzQfPKbrFan_49Tdz",
+   "archiveUrl": ""
+  },
+  {
+   "n": 310,
+   "code": "TAG1206",
+   "name": "تسيير المخزون",
+   "driveUrl": "https://drive.google.com/drive/folders/11PfDyHPR6XGsSB5NQkZRz1Z4owSR_NuK",
+   "archiveUrl": ""
+  },
+  {
+   "n": 311,
+   "code": "TAG1207",
+   "name": "المحاسبة والمالية",
+   "driveUrl": "https://drive.google.com/drive/folders/1ZD8uTtB6NnH5yjToA71C7fMaYemz_r-Q",
+   "archiveUrl": ""
+  },
+  {
+   "n": 312,
+   "code": "TAG1801",
+   "name": "تسيير المخزون المتقدم",
+   "driveUrl": "https://drive.google.com/drive/folders/10uQTTNqrT3ERsffCvhS-qQ9bIDyGoRiV",
+   "archiveUrl": ""
+  },
+  {
+   "n": 313,
+   "code": "TAG1803",
+   "name": "المستشار عن بعد",
+   "driveUrl": "https://drive.google.com/drive/folders/1ZYtUGkNVEn2lBLvI23YljRM9FYufhnQJ",
+   "archiveUrl": ""
+  },
+  {
+   "n": 314,
+   "code": "TAG1804",
+   "name": "تسيير تجارة التجزئة",
+   "driveUrl": "https://drive.google.com/drive/folders/1bgT-Nmid6iUlEm6-uLg-_JOmTPHSS3M5",
+   "archiveUrl": ""
+  },
+  {
+   "n": 315,
+   "code": "TAG1805",
+   "name": "توزيع المنتجات الصيدلانية",
+   "driveUrl": "https://drive.google.com/drive/folders/1Xq8P4p6ZxQnV7nljokoyQU19CYZskLX4",
+   "archiveUrl": ""
+  },
+  {
+   "n": 316,
+   "code": "TAV06Q",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/10I4_Qz7jURQvM1pox3Kh_hrSzIpI8V7t",
+   "archiveUrl": ""
+  },
+  {
+   "n": 317,
+   "code": "TAV0701",
+   "name": "قيد الرفع",
+   "driveUrl": "https://drive.google.com/drive/folders/1INmzobUn1jinOjrnrcIfanr5Gb5kq09p",
+   "archiveUrl": ""
+  },
+  {
+   "n": 318,
+   "code": "TAV0702",
+   "name": "تقنيات استغلال المعدات السمعية البصرية",
+   "driveUrl": "https://drive.google.com/drive/folders/1WkNFoucv8HNUE2pzDHoW4-0vxBzQoxlz",
+   "archiveUrl": ""
+  },
+  {
+   "n": 319,
+   "code": "TAV0705",
+   "name": "تقنيات السمع البصري خيار المونتاج",
+   "driveUrl": "https://drive.google.com/drive/folders/1sOkt5hlfw7qPvf3VIkq7XMVB7sU0ZbZ1",
+   "archiveUrl": ""
+  },
+  {
+   "n": 320,
+   "code": "TAV1201",
+   "name": "استغلال وصيانة المعدات السمعية البصرية",
+   "driveUrl": "https://drive.google.com/drive/folders/13Z1b7oT__Agsrbjp1sGlXjfRoVzpTTFU",
+   "archiveUrl": ""
+  },
+  {
+   "n": 321,
+   "code": "TAV1803",
+   "name": "السمعي البصري خيار المونتاج",
+   "driveUrl": "https://drive.google.com/drive/folders/1p2cNEzD6n-NcDK75YcgDsldlC42P0ly8",
+   "archiveUrl": ""
+  },
+  {
+   "n": 322,
+   "code": "TAV1806",
+   "name": "عامل العرض السينمائي",
+   "driveUrl": "https://drive.google.com/drive/folders/1LHsRibz1fEZ0Z7D0bATUNrE4svrDQNcG",
+   "archiveUrl": "https://archive.org/details/cinema-projection-operator"
+  },
+  {
+   "n": 323,
+   "code": "THC0701",
+   "name": "الخياطة",
+   "driveUrl": "https://drive.google.com/drive/folders/1f5DOFLACeg5uwa9KdRd6hidn2hQfE_FB",
+   "archiveUrl": "https://archive.org/details/sewing-lessons"
+  },
+  {
+   "n": 324,
+   "code": "THC0702",
+   "name": "الملابس الجاهزة",
+   "driveUrl": "https://drive.google.com/drive/folders/1FUFlY8IbH7iQEAIkJH343Qdo5keFPvJ2",
+   "archiveUrl": ""
+  },
+  {
+   "n": 325,
+   "code": "THC0703",
+   "name": "ميكانيك وإصلاح آلات الخياطة",
+   "driveUrl": "https://drive.google.com/drive/folders/1MBCyAbdA18KdL6FG1wlz4k4dogucvGAn",
+   "archiveUrl": "https://archive.org/details/sewing-machine-mechanics"
+  },
+  {
+   "n": 326,
+   "code": "THC0704",
+   "name": "إنتاج المنسوجات خيار التجهيز",
+   "driveUrl": "https://drive.google.com/drive/folders/1oj88yFQJODWdyLr8J2xox65Ps9bjB0fn",
+   "archiveUrl": "https://archive.org/details/textile-finishing-option"
+  },
+  {
+   "n": 327,
+   "code": "THC0707",
+   "name": "تصميم الأزياء",
+   "driveUrl": "https://drive.google.com/drive/folders/1J8hQy19sA3UNBAl5iNPYbjdYjrQFJbxB",
+   "archiveUrl": ""
+  },
+  {
+   "n": 328,
+   "code": "THC0707PE",
+   "name": "ØªÙ‚Ù†ÙŠ Ø³Ø§Ù…ÙŠ ÙÙŠ Ø§Ù„ØªØµÙ…ÙŠÙ… ÙˆØµÙ†Ø§Ø¹Ø© Ø§Ù„Ù…Ù„Ø§Ø¨Ø³",
+   "driveUrl": "https://drive.google.com/drive/folders/17QrDoYyMOxM7RcdcSREMcx9Ig8fRgYBY",
+   "archiveUrl": ""
+  },
+  {
+   "n": 329,
+   "code": "THC1202",
+   "name": "النسيج",
+   "driveUrl": "https://drive.google.com/drive/folders/1IkTvoIhhTUTiLWs5Q1_YOxlUVsVmqhDc",
+   "archiveUrl": "https://archive.org/details/textile-weaving"
+  },
+  {
+   "n": 330,
+   "code": "THC1202PEAPP",
+   "name": "Ø§Ù„Ø¥Ù†ØªØ§Ø¬ Ø§Ù„Ù†Ø³ÙŠØ¬ÙŠ Ø®ÙŠØ§Ø± Ø§Ù„Ù†Ø³Ø¬",
+   "driveUrl": "https://drive.google.com/drive/folders/12XywaZW5DY0LFGIeFlAe23iSKpUinM6T",
+   "archiveUrl": "https://archive.org/details/textile-production-weaving"
+  },
+  {
+   "n": 331,
+   "code": "THC1203",
+   "name": "إنتاج النسيج خيار الغزل",
+   "driveUrl": "https://drive.google.com/drive/folders/1mR1JHNwqnOyLq8fnUyAUifkHZ5OgpdYZ",
+   "archiveUrl": "https://archive.org/details/textile-production-spinning"
+  },
+  {
+   "n": 332,
+   "code": "THC1204",
+   "name": "إنتاج النسيج خيار التجميع والبرم",
+   "driveUrl": "https://drive.google.com/drive/folders/1-XEo2CJjK105rbVu_j8UR1CjtMl_iJUq",
+   "archiveUrl": "https://archive.org/details/textile-production-assembly-winding"
+  },
+  {
+   "n": 333,
+   "code": "THC1204PEAPP",
+   "name": "Ø§Ù„Ø¥Ù†ØªØ§Ø¬ Ø§Ù„Ù†Ø³ÙŠØ¬ÙŠ Ø®ÙŠØ§Ø± Ø§Ù„Ù„Ù ÙˆØ§Ù„Ø¯Ù…Ø¬ ÙˆØ§Ù„Ø¨Ø±Ù…",
+   "driveUrl": "https://drive.google.com/drive/folders/1AUmcQLiCrjk76MWRkIXRjbeffWBwpP9t",
+   "archiveUrl": "https://archive.org/details/textile-production-winding-twisting"
+  },
+  {
+   "n": 334,
+   "code": "THC1205",
+   "name": "إنتاج المنسوجات خيار تحضير الغزل",
+   "driveUrl": "https://drive.google.com/drive/folders/1x02wzuWtk_4Yu_3M4x_-33sfiv7HlEfU",
+   "archiveUrl": "https://archive.org/details/textile-yarn-preparation"
+  },
+  {
+   "n": 335,
+   "code": "THC1206",
+   "name": "تحضير النسيج خيار السداة والتلبيغ",
+   "driveUrl": "https://drive.google.com/drive/folders/17O7OtiiaUr4QNRicQoovmy6OgblyP8_y",
+   "archiveUrl": "https://archive.org/details/textile-warp-sizing"
+  },
+  {
+   "n": 336,
+   "code": "THC1207",
+   "name": "تحضير النسيج خيار العقد والإدخال",
+   "driveUrl": "https://drive.google.com/drive/folders/1FUIoeVHYGbDIi2LsyfI3H_TJMYofRry5",
+   "archiveUrl": "https://archive.org/details/textile-drawing-in"
+  },
+  {
+   "n": 337,
+   "code": "THC1208",
+   "name": "تحضير النسيج خيار تركيب السلسلة",
+   "driveUrl": "https://drive.google.com/drive/folders/1bCRfnxxap8xwi6DveF5WNq_xCIXrlyjv",
+   "archiveUrl": "https://archive.org/details/textile-harness-mounting"
+  },
+  {
+   "n": 338,
+   "code": "THC1209",
+   "name": "تنظيف وتزييت الغزل",
+   "driveUrl": "https://drive.google.com/drive/folders/1hyeo0JpXIlSzVB3bTZP97RJ0AhWB_KqU",
+   "archiveUrl": "https://archive.org/details/spinning-cleaning-lubrication"
+  },
+  {
+   "n": 339,
+   "code": "THC1210",
+   "name": "تنظيف وتزييت النسيج",
+   "driveUrl": "https://drive.google.com/drive/folders/1trgDGQAW7tcmOnMNLY96HUMgwoGLlBZi",
+   "archiveUrl": "https://archive.org/details/weaving-cleaning-lubrication"
+  },
+  {
+   "n": 340,
+   "code": "THC1213",
+   "name": "ميكانيك وضبط النسيج",
+   "driveUrl": "https://drive.google.com/drive/folders/1pp4RnCrdJx36hqfd5W3HtpeuKQbgIFxk",
+   "archiveUrl": ""
+  },
+  {
+   "n": 341,
+   "code": "THC1214",
+   "name": "ميكانيك وضبط الغزل",
+   "driveUrl": "https://drive.google.com/drive/folders/1JWlpp0MlXAEiMqKn8-1u0Yr_6Q-DFRiG",
+   "archiveUrl": ""
+  },
+  {
+   "n": 342,
+   "code": "THC1215",
+   "name": "ميكانيك وضبط التشطيب",
+   "driveUrl": "https://drive.google.com/drive/folders/1ruOva_jDWd_9McPCefmS0XRzOuM9ncwK",
+   "archiveUrl": ""
+  },
+  {
+   "n": 343,
+   "code": "THC1216",
+   "name": "ميكانيك وضبط تحضير النسيج",
+   "driveUrl": "https://drive.google.com/drive/folders/1JE6xccV5K4n4AmhzQ1eP7_BIzDh2ggbW",
+   "archiveUrl": ""
+  },
+  {
+   "n": 344,
+   "code": "THC1217",
+   "name": "تفصيل الملابس النسائية",
+   "driveUrl": "https://drive.google.com/drive/folders/1lcszqyGNQDKYdIJg78sEUgGl1FYzNPSL",
+   "archiveUrl": ""
+  },
+  {
+   "n": 345,
+   "code": "THC1218",
+   "name": "تفصيل الملابس الرجالية",
+   "driveUrl": "https://drive.google.com/drive/folders/1zm0SMiiZ1Q2eClSo_cVPuWOgA6euROHa",
+   "archiveUrl": ""
+  },
+  {
+   "n": 346,
+   "code": "THC1802",
+   "name": "مناهج الملابس",
+   "driveUrl": "https://drive.google.com/drive/folders/1Dhvx5CSJvs5omwhWyTmJKbqCOo6H0brr",
+   "archiveUrl": ""
+  },
+  {
+   "n": 347,
+   "code": "THC1803",
+   "name": "مناهج النسيج",
+   "driveUrl": "https://drive.google.com/drive/folders/1G92yvnMqulMzeVDxz1OeIyzOWUTjSnjS",
+   "archiveUrl": ""
+  },
+  {
+   "n": 348,
+   "code": "THC1804",
+   "name": "تنظيم وتخطيط المنسوجات",
+   "driveUrl": "https://drive.google.com/drive/folders/1pT2Cch9utVYh5Xnsjz3CTeLXxAS1JzRy",
+   "archiveUrl": ""
+  },
+  {
+   "n": 349,
+   "code": "THC1805",
+   "name": "إنتاج النسيج خيار المعالجات",
+   "driveUrl": "https://drive.google.com/drive/folders/1BgHtuv4jlJRQkCHe6jVQK6Jg9f2mzp8v",
+   "archiveUrl": ""
+  },
+  {
+   "n": 350,
+   "code": "THC1806",
+   "name": "إنتاج النسيج خيار البنية",
+   "driveUrl": "https://drive.google.com/drive/folders/1u69Qf10AN0GFkrhPRBBP0mGz464tQUx-",
+   "archiveUrl": ""
+  }
+ ]
+}
