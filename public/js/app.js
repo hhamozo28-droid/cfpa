@@ -1155,18 +1155,17 @@ function registresHTML() {
 }
 
 let docState = { q: '', group: '', aud: '', stagiaireId: '', formateurId: '', sectionId: '', semestre: 'السداسي 1' };
-/* فصل وثائق المتربص عن وثائق المكوّن: اللسان المختار + السياق يخفيان الطرف الآخر */
+/* فصل الوثائق: اللسان النشط هو المرجع — يُعرض ما يخصّه + المشتركة، ويُخفى ما يخصّ الأطراف الأخرى.
+ * اللسان «الكل» (aud = '') يعرض الأقسام الأربعة كاملة، وتبقى الاختيارات في الأعلى
+ * (متربص/مكوّن/فرع) محفوظة لتعبئة الوثائق عند الطباعة. */
 function docAudVisible(f) {
   const a = f.aud || 'general';
-  if (docState.aud === 'stagiaire' && a === 'formateur') return false;
-  if (docState.aud === 'formateur' && a === 'stagiaire') return false;
-  if (docState.aud === 'general' && a !== 'general') return false;
-  if (docState.stagiaireId && !docState.formateurId && a === 'formateur') return false;
-  if (docState.formateurId && !docState.stagiaireId && a === 'stagiaire') return false;
-  return true;
+  if (!docState.aud) return true;
+  if (docState.aud === 'general') return a === 'general';
+  return a === docState.aud || a === 'general';
 }
 function audCounts() {
-  const c = { stagiaire: 0, formateur: 0, general: 0 };
+  const c = { stagiaire: 0, formateur: 0, section: 0, general: 0 };
   CAT.forms.forEach(f => { c[f.aud] = (c[f.aud] || 0) + 1; });
   return c;
 }
@@ -1177,31 +1176,40 @@ function documentsHTML() {
   const opt = (coll, label) => `<option value="">— بدون اختيار —</option>` + (DB[coll] || []).map(x => `<option value="${x.id}">${esc(sourceLabel(coll, x))}</option>`).join('');
   const audChip = (val, label) => `<button class="chip ${docState.aud === val ? 'active' : ''}" data-doc-aud="${val}" type="button">${label}</button>`;
   let hint = '';
-  if (docState.stagiaireId && !docState.formateurId) {
-    const s = byId('stagiaires', docState.stagiaireId);
-    hint = `<div class="notice info">🎓 اخترت متربصاً: <strong>${esc(s ? sourceLabel('stagiaires', s) : '')}</strong> — تُعرض وثائق المتربص أولاً ثم الوثائق المشتركة مع الأستاذ، وتُخفى وثائق المكوّن الخاصة.</div>`;
-  } else if (docState.formateurId && !docState.stagiaireId) {
-    const f = byId('formateurs', docState.formateurId);
-    hint = `<div class="notice info">👨‍🏫 اخترت أستاذاً/مكوّناً: <strong>${esc(f ? sourceLabel('formateurs', f) : '')}</strong> — تُعرض وثائق الأستاذ أولاً ثم الوثائق المشتركة مع المتربص، وتُخفى وثائق المتربص الخاصة.</div>`;
-  } else if (docState.stagiaireId && docState.formateurId) {
-    hint = `<div class="notice">اخترت متربصاً ومكوّناً معاً — تظهر وثائق الطرفين. استعمل ألسنة «تسيير المتربص / تسيير المكوّن» أعلاه للفصل بينهما.</div>`;
+  const chosen = [docState.stagiaireId && 'stagiaire', docState.formateurId && 'formateur', docState.sectionId && 'section'].filter(Boolean);
+  const labOf = k => (CAT.audLabels[k] || '').replace(/^\S+\s/, '');
+  if (chosen.length > 1) {
+    hint = `<div class="notice">اخترت ${chosen.map(labOf).join(' + ')} معاً — اللسان النشط «${esc(docState.aud ? CAT.audLabels[docState.aud] : 'الكل')}» يحدّد ما يظهر الآن، والاختيارات تُستعمل لتعبئة الوثائق عند الطباعة. استعمل ألسنة التصنيف أعلاه للفصل.</div>`;
+  } else if (chosen.length === 1) {
+    const k = chosen[0];
+    const who = k === 'stagiaire' ? byId('stagiaires', docState.stagiaireId)
+      : k === 'formateur' ? byId('formateurs', docState.formateurId)
+      : byId('sections', docState.sectionId);
+    const icon = k === 'stagiaire' ? '🎓' : k === 'formateur' ? '👨‍🏫' : '📋';
+    const activeLab = docState.aud ? CAT.audLabels[docState.aud] : 'الكل (كل الأقسام)';
+    hint = `<div class="notice info">${icon} اخترت ${labOf(k)}: <strong>${esc(who ? sourceLabel(k === 'stagiaire' ? 'stagiaires' : k === 'formateur' ? 'formateurs' : 'sections', who) : '')}</strong> — الاختيار يُستعمل لتعبئة الوثائق عند الطباعة، واللسان النشط «${esc(activeLab)}» يحدّد ما يظهر من الأقسام. ${docState.aud && docState.aud !== k ? `فعّل لسان «${esc(CAT.audLabels[k] || '')}» لعرض وثائق ${labOf(k)} وحدها.` : ''}</div>`;
   }
-  /* ترتيب العرض: وثائق الطرف المختار أولاً، ثم الوثائق المشتركة مع الطرف الآخر */
-  const effAud = docState.aud || (docState.stagiaireId && !docState.formateurId ? 'stagiaire' : docState.formateurId && !docState.stagiaireId ? 'formateur' : '');
+  /* ترتيب الأقسام حسب اللسان النشط؛ وعند «الكل» يُعرض ترتيبها الكامل */
+  const effAud = docState.aud;
   const sectionDefs =
     effAud === 'formateur' ? [
       { aud: 'formateur', title: '👨‍🏫 وثائق الأستاذ (المكوّن)' },
-      { aud: 'general', title: '🏫 وثائق مشتركة مع المتربص' }
+      { aud: 'general', title: '🏫 وثائق مشتركة' }
     ] :
     effAud === 'stagiaire' ? [
       { aud: 'stagiaire', title: '🎓 وثائق المتربص' },
-      { aud: 'general', title: '🏫 وثائق مشتركة مع الأستاذ' }
+      { aud: 'general', title: '🏫 وثائق مشتركة' }
+    ] :
+    effAud === 'section' ? [
+      { aud: 'section', title: '📋 وثائق الفرع' },
+      { aud: 'general', title: '🏫 وثائق مشتركة' }
     ] :
     effAud === 'general' ? [
       { aud: 'general', title: '🏫 الوثائق المشتركة والعامة' }
     ] : [
       { aud: 'stagiaire', title: '🎓 تسيير المتربص' },
       { aud: 'formateur', title: '👨‍🏫 تسيير المكوّن' },
+      { aud: 'section', title: '📋 تسيير الفرع' },
       { aud: 'general', title: '🏫 وثائق مشتركة وعامة' }
     ];
   const cardHTML = f => `<div class="doc-card" data-aud="${esc(f.aud)}">
@@ -1217,7 +1225,7 @@ function documentsHTML() {
     if (!list.length) return '';
     return `<div class="card"><h3 style="margin-bottom:12px">${esc(sd.title)} <span class="muted">(${list.length} نموذجاً)</span></h3><div class="doc-grid">${list.map(cardHTML).join('')}</div></div>`;
   }).join('');
-  return pageHead('الوثائق والنماذج D-01…D-63', `مفصولة حسب التسيير: وثائق المتربص (${counts.stagiaire})، وثائق المكوّن (${counts.formateur})، والوثائق المشتركة والعامة (${counts.general}). اختيار متربص من الأعلى يخفي وثائق المكوّن تلقائياً، والعكس. ترقيم موحد من الملحق (أ) — ملاحظة انحراف الملحق (د) في README.`) +
+  return pageHead('الوثائق والنماذج D-01…D-63', `مفصولة حسب التسيير في أربعة أقسام: وثائق المتربص (${counts.stagiaire})، وثائق المكوّن (${counts.formateur})، وثائق الفرع (${counts.section})، والوثائق المشتركة والعامة (${counts.general}). اختيار متربص أو مكوّن أو فرع من الأعلى يُخفي أوصاف الأطراف الأخرى تلقائياً. ترقيم موحد من الملحق (أ) — ملاحظة انحراف الملحق (د) في README.`) +
     `<div class="card"><div class="toolbar">
       <input type="search" id="docSearch" placeholder="بحث برقم النموذج أو الاسم…" value="${esc(docState.q)}" aria-label="بحث في النماذج">
       <label class="lab" style="margin:0">متربص <select id="docStag">${opt('stagiaires')}</select></label>
@@ -1225,11 +1233,12 @@ function documentsHTML() {
       <label class="lab" style="margin:0">فرع <select id="docSec">${opt('sections')}</select></label>
       <label class="lab" style="margin:0">السداسي <select id="docSem">${SEMESTRES.map(s => `<option ${s === docState.semestre ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
     </div>
-    <div class="tabs" style="margin-bottom:8px" role="tablist" aria-label="الفصل بين تسيير المتربص وتسيير المكوّن">
+    <div class="tabs" style="margin-bottom:8px" role="tablist" aria-label="الفصل بين وثائق المتربص والمكوّن والفرع">
       <span class="muted small" style="align-self:center;font-weight:700">الفصل بين:</span>
       ${audChip('', 'الكل (' + CAT.forms.length + ')')}
       ${audChip('stagiaire', '🎓 تسيير المتربص (' + counts.stagiaire + ')')}
       ${audChip('formateur', '👨‍🏫 تسيير المكوّن (' + counts.formateur + ')')}
+      ${audChip('section', '📋 تسيير الفرع (' + counts.section + ')')}
       ${audChip('general', '🏫 مشتركة وعامة (' + counts.general + ')')}
     </div>
     <div class="tabs" style="margin-bottom:4px"><button class="chip ${!docState.group ? 'active' : ''}" data-doc-group="" type="button">كل المجموعات</button>
@@ -1413,16 +1422,17 @@ function bindDeliberation() {
 function bindDocuments() {
   const q = $('#docSearch');
   if (q) q.addEventListener('input', e => { docState.q = e.target.value; const p = e.target.selectionStart; route(false, true); const n = $('#docSearch'); if (n) { n.focus(); n.setSelectionRange(p, p); } });
-  const map = [['#docStag', 'stagiaireId', 'stagiaire'], ['#docEns', 'formateurId', 'formateur'], ['#docSec', 'sectionId', '']];
+  const map = [['#docStag', 'stagiaireId', 'stagiaire'], ['#docEns', 'formateurId', 'formateur'], ['#docSec', 'sectionId', 'section']];
   map.forEach(([sel, key, aud]) => {
     const el = $(sel); if (!el) return;
     el.value = docState[key] || '';
     el.addEventListener('change', e => {
       docState[key] = e.target.value;
       if (aud) {
-        // اختيار متربص => لسان «تسيير المتربص» (تُخفى وثائق المكوّن)، والعكس للمكوّن
+        // اختيار طرف (متربص/مكوّن/فرع) يفعّل لسانه؛ وعند إزالة طرف يعود اللسان
+        // إلى الطرف المتبقي وحده، وإلى «الكل» إن لم يبقَ أحد.
         if (e.target.value) docState.aud = aud;
-        else if (!docState.stagiaireId && !docState.formateurId) docState.aud = '';
+        else docState.aud = docState.stagiaireId ? 'stagiaire' : docState.formateurId ? 'formateur' : docState.sectionId ? 'section' : '';
       }
       route(false);
     });
