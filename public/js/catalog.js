@@ -7,11 +7,11 @@
 window.CATALOG = {
   forms: [
     // الفصل الثاني — التسجيل والتوجيه
-    { code: 'D-01', title: 'بطاقة التسجيل والرغبات', ch: 2, group: 'التسجيل والتوجيه' },
+    { code: 'D-01', title: 'بطاقة التسجيل والرغبات', ch: 2, group: 'التسجيل والتوجيه', linked: 'ficheInscription' },
     { code: 'D-02', title: 'وصل إيداع ملف التسجيل', ch: 2, group: 'التسجيل والتوجيه', linked: 'receptisse' },
-    { code: 'D-03', title: 'بطاقة الفحص الطبي', ch: 2, group: 'التسجيل والتوجيه' },
-    { code: 'D-04', title: 'استدعاء المترشح', ch: 2, group: 'التسجيل والتوجيه' },
-    { code: 'D-05', title: 'محضر لجنة مداولات توجيه المترشحين', ch: 2, group: 'التسجيل والتوجيه' },
+    { code: 'D-03', title: 'بطاقة الفحص الطبي', ch: 2, group: 'التسجيل والتوجيه', linked: 'ficheMedicale' },
+    { code: 'D-04', title: 'استدعاء المترشح', ch: 2, group: 'التسجيل والتوجيه', linked: 'convocation' },
+    { code: 'D-05', title: 'محضر لجنة مداولات توجيه المترشحين', ch: 2, group: 'التسجيل والتوجيه', linked: 'pvOrientation' },
     { code: 'D-06', title: 'شهادة التسجيل', ch: 2, group: 'التسجيل والتوجيه', linked: 'attestationInscription' },
     { code: 'D-07', title: 'محضر فتح الفرع + قائمة المدمجين', ch: 2, group: 'التسجيل والتوجيه', linked: 'ouvertureSection' },
     { code: 'D-08', title: 'مخططات الإدماج المهني والتسرب', ch: 2, group: 'التسجيل والتوجيه', linked: 'indicateurs' },
@@ -27,7 +27,7 @@ window.CATALOG = {
     { code: 'D-16', title: 'مخطط تعداد المتربصين', ch: 4, group: 'تسيير المتربصين', linked: 'effectifs' },
     { code: 'D-17', title: 'بطاقة المتربص', ch: 4, group: 'تسيير المتربصين', linked: 'ficheStagiaire' },
     { code: 'D-18', title: 'الشهادة المدرسية', ch: 4, group: 'تسيير المتربصين', linked: 'certificatScolarite' },
-    { code: 'D-19', title: 'استدعاء المتربص', ch: 4, group: 'تسيير المتربصين' },
+    { code: 'D-19', title: 'استدعاء المتربص', ch: 4, group: 'تسيير المتربصين', linked: 'convocation' },
     { code: 'D-20', title: 'شهادة نجاح السداسي', ch: 4, group: 'تسيير المتربصين', linked: 'certificatReussite' },
     { code: 'D-21', title: 'واجهة ملف المتربص', ch: 4, group: 'تسيير المتربصين', linked: 'couvertureDossier' },
     { code: 'D-22', title: 'مقرر التحويل', ch: 4, group: 'المقررات الإدارية', linked: 'decisionPrint' },
@@ -46,7 +46,7 @@ window.CATALOG = {
     { code: 'D-33', title: 'الدفتر اليومي وواجهته', ch: 6, group: 'متابعة التعليم' },
     { code: 'D-34', title: 'قائمة التجهيزات التقنية البيداغوجية', ch: 6, group: 'متابعة التعليم', linked: 'equipementsPrint' },
     { code: 'D-35', title: 'بطاقة الصيانة الوقائية والعلاجية', ch: 6, group: 'متابعة التعليم والصيانة', linked: 'maintenancePrint' },
-    { code: 'D-36', title: 'قائمة البرامج المتوفرة', ch: 6, group: 'متابعة التعليم' },
+    { code: 'D-36', title: 'قائمة البرامج المتوفرة', ch: 6, group: 'متابعة التعليم', linked: 'programmesDisponibles' },
     { code: 'D-37', title: 'شهادة المطابقة', ch: 6, group: 'متابعة التعليم', linked: 'certificatConformite' },
     // الفصل السابع — متابعة المكونين
     { code: 'D-38', title: 'مذكرة الزيارة', ch: 7, group: 'متابعة المكونين', linked: 'noteVisite' },
@@ -78,9 +78,9 @@ window.CATALOG = {
     { code: 'D-62', title: 'قوائم الصيانة الوقائية للمقرات', ch: 9, group: 'المقرات البيداغوجية', linked: 'maintenancePrint' },
     { code: 'D-63', title: 'المخطط العام للمركز', ch: 9, group: 'المقرات البيداغوجية' },
     // نماذج مقترحة في الملحق (د)
-    { code: 'P-01', title: 'محضر التنصيب (مكوّن دائم) — مقترح', ch: 3, group: 'نماذج مقترحة', linked: 'ficheFormateur' },
+    { code: 'P-01', title: 'محضر التنصيب (مكوّن دائم) — مقترح', ch: 3, group: 'نماذج مقترحة', linked: 'installationPrint' },
     { code: 'P-02', title: 'طلب الترخيص بالغياب — مقترح', ch: 3, group: 'نماذج مقترحة' },
-    { code: 'P-03', title: 'محضر بداية التربص — مقترح', ch: 4, group: 'نماذج مقترحة', linked: 'ouvertureSection' },
+    { code: 'P-03', title: 'محضر بداية التربص — مقترح', ch: 4, group: 'نماذج مقترحة', linked: 'stageStartPrint' },
     { code: 'P-04', title: 'بطاقة نتائج الامتحان الاستدراكي الموسعة — مقترح', ch: 8, group: 'نماذج مقترحة', linked: 'pvRattrapage' }
   ],
   registers: [

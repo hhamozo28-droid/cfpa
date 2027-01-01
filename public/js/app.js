@@ -1245,18 +1245,27 @@ function documentsHTML() {
     ${rows.length ? `<div class="toolbar" style="margin-bottom:0">${rows.join('')}</div>` : ''}
     ${docState.target === 'specialty' && rec.programmeFile ? `<div class="toolbar" style="margin:10px 0 0"><button class="btn btn-sm" data-program-download="${rec.id}" type="button">⬇ تنزيل ملف البرنامج</button> <button class="btn btn-sm btn-ghost" data-program-view="${rec.id}" type="button">عرض الملف</button></div>` : ''}
   </div>` : `<div class="card"><div class="notice">الخطوة ②: اختر ${t.icon} <strong>${esc(t.label)}</strong> من القائمة أعلاه — السجل المحدّد يوفّر البيانات اللازمة للطباعة المعبأة.</div></div>`;
-  const cardHTML = f => `<div class="doc-card" data-aud="${esc(f.aud)}">
+  const demo = typeof PrintDocs.isDemo === 'function' && PrintDocs.isDemo(DB);
+  const cardHTML = f => {
+    const hasDemo = demo && !f.linked && typeof PrintDocs.hasDemo === 'function' && PrintDocs.hasDemo(f.code);
+    const metaTail = f.linked ? ' · يمكن تعبئته آلياً' : hasDemo ? ' · مثال تجريبي معبأ متاح' : ' · نموذج فارغ للملء اليدوي';
+    const emptyBtn = demo
+      ? `<button class="btn btn-sm" data-doc-empty="${esc(f.code)}" type="button">نموذج فارغ</button>`
+      : `<button class="btn btn-sm" data-doc-blank="${esc(f.code)}" type="button">نموذج فارغ</button>`;
+    return `<div class="doc-card" data-aud="${esc(f.aud)}">
       <span class="code">${esc(f.code)} — الفصل ${f.ch}</span>
       <span class="ttl">${esc(f.title)}</span>
-      <span class="meta">${esc(CAT.audLabels[f.aud] || '')} · ${esc(f.group)}${f.linked ? ' · يمكن تعبئته آلياً' : ' · نموذج فارغ للملء اليدوي'}</span>
+      <span class="meta">${esc(CAT.audLabels[f.aud] || '')} · ${esc(f.group)}${esc(metaTail)}${hasDemo ? ' <span class="pill ok">مثال تجريبي</span>' : ''}</span>
       <div class="row">
         ${f.linked ? `<button class="btn btn-sm btn-primary" data-doc-print="${esc(f.code)}" type="button">طباعة معبأ</button>` : ''}
-        <button class="btn btn-sm" data-doc-blank="${esc(f.code)}" type="button">نموذج فارغ</button>
+        ${hasDemo ? `<button class="btn btn-sm btn-primary" data-doc-blank="${esc(f.code)}" type="button">مثال تجريبي معبأ</button>` : ''}
+        ${emptyBtn}
       </div></div>`;
+  };
   /* الخطوة ③ — ترتيب العناصر: المرتبطة بالهدف أولاً، ثم وثائق الهدف، ثم المشتركة */
   const rankTitles = docState.target === 'specialty'
-    ? ['📎 وثائق البرنامج المرتبطة (تعبئة آلية)', '📝 وثائق البرنامج والمواد', '🏫 وثائق مشتركة وعامة']
-    : [`📎 وثائق ${t.label2} المرتبطة (تعبئة آلية)`, `📝 باقي وثائق ${t.label2} (نماذج فارغة)`, '🏫 وثائق مشتركة وعامة'];
+    ? ['📎 وثائق البرنامج المرتبطة (تعبئة آلية)', `📝 وثائق البرنامج والمواد${demo ? ' (أمثلة تجريبية معبأة)' : ''}`, '🏫 وثائق مشتركة وعامة']
+    : [`📎 وثائق ${t.label2} المرتبطة (تعبئة آلية)`, `📝 باقي وثائق ${t.label2}${demo ? ' (أمثلة تجريبية معبأة)' : ' (نماذج فارغة)'}`, '🏫 وثائق مشتركة وعامة'];
   const sectionsHTML = [0, 1, 2].map(r => {
     const list = forms.filter(f => docRank(f) === r);
     if (!list.length) return '';
@@ -1271,18 +1280,46 @@ function documentsHTML() {
     </div>
     <div class="tabs" style="margin-bottom:4px"><button class="chip ${!docState.group ? 'active' : ''}" data-doc-group="" type="button">كل المجموعات</button>
     ${groups.map(g => `<button class="chip ${docState.group === g ? 'active' : ''}" data-doc-group="${esc(g)}" type="button">${esc(g)}</button>`).join('')}</div></div>`;
+  const demoNotice = demo
+    ? `<div class="notice info">🧪 <strong>وضع البيانات التجريبية مفعّل:</strong> الوثائق المرتبطة تُطبع بأمثلة من السجلات التجريبية (الموسومة demo)، والنماذج غير المرتبطة تُطبع بمثال تجريبي معبأ <strong>للتدليل على المعنى فقط</strong>. استعمل زر «نموذج فارغ» للحصول على النموذج الرسمي الفارغ.</div>`
+    : '';
   return pageHead('الوثائق والنماذج D-01…D-63', `تدفّق «المستهدف أولاً»: اختر (فرع / مكوّن / متربص / تخصص) ← ثم الوثيقة أو النموذج المرتبط به، مرتّبة: المرتبطة بالهدف أولاً، ثم وثائق الهدف، ثم المشتركة. كتالوج 67 نموذجاً (D-01…D-63 + P-01…P-04). ترقيم موحد من الملحق (أ) — ملاحظة انحراف الملحق (د) في README.`) +
-    step1 + step2 + step3 +
+    step1 + demoNotice + step2 + step3 +
     (sectionsHTML || '<div class="card"><p class="muted">لا نماذج مطابقة مع البحث/المجموعة الحاليين — جرّب مسح البحث أو «كل المجموعات».</p></div>');
+}
+/* سياق التعبئة الآلية: السجل المختار من المستهدف + بدائل تجريبية عند غياب الاختيار
+ * في وضع البيانات التجريبية (demo:true) حتى تُطبع كل الوثائق بأمثلة للتدليل على المعنى. */
+function docCtx() {
+  const d = DB;
+  const demo = typeof PrintDocs.isDemo === 'function' && PrintDocs.isDemo(d);
+  const demoFirst = coll => (d[coll] || []).find(x => x && x.demo === true) || null;
+  let stag = byId('stagiaires', docState.stagiaireId) || (docState.target === 'stagiaire' ? byId('stagiaires', docState.id) : null);
+  let ens = byId('formateurs', docState.formateurId) || (docState.target === 'formateur' ? byId('formateurs', docState.id) : null);
+  let sec = byId('sections', docState.sectionId) || (docState.target === 'section' ? byId('sections', docState.id) : null);
+  let spec = byId('specialtyPrograms', docState.specialtyId) || (docState.target === 'specialty' ? byId('specialtyPrograms', docState.id) : null);
+  if (demo) {
+    if (!sec && stag && stag.sectionId) sec = byId('sections', stag.sectionId);
+    if (!sec && ens) sec = (d.sections || []).find(x => x && x.demo === true && x.tuteurId === ens.id) || null;
+    if (!sec && spec) sec = (d.sections || []).find(x => x && x.specialite === spec.specialite) || null;
+    sec = sec || demoFirst('sections');
+    if (!stag) {
+      stag = (sec && (d.stagiaires || []).find(x => x && x.demo === true && x.sectionId === sec.id && x.statut !== 'مترشح'))
+        || (d.stagiaires || []).find(x => x && x.demo === true && x.sectionId) || demoFirst('stagiaires');
+    }
+    ens = ens || (sec && byId('formateurs', sec.tuteurId)) || demoFirst('formateurs');
+    spec = spec || (sec && byId('specialtyPrograms', sec.programId)) || demoFirst('specialtyPrograms');
+  }
+  return { demo, section: sec || null, formateur: ens || null, stagiaire: stag || null, specialty: spec || null, semestre: docState.semestre || 'السداسي 1' };
 }
 function printLinked(form) {
   const d = DB;
-  const stag = byId('stagiaires', docState.stagiaireId);
-  const ens = byId('formateurs', docState.formateurId);
-  const sec = byId('sections', docState.sectionId);
-  const sem = docState.semestre;
+  const ctx = docCtx();
+  const stag = ctx.stagiaire, ens = ctx.formateur, sec = ctx.section;
+  const sem = ctx.semestre;
   const need = (cond, msg) => { if (!cond) { toast(msg, 'err'); return true; } return false; };
   switch (form.linked) {
+    case 'ficheInscription': if (need(stag, 'اختر متربصاً أو مترشحاً أولاً')) return; return doPrint(PrintDocs.ficheInscription(d, stag));
+    case 'ficheMedicale': if (need(stag, 'اختر متربصاً أو مترشحاً أولاً')) return; return doPrint(PrintDocs.ficheMedicale(d, stag));
     case 'receptisse': if (need(stag, 'اختر متربصاً من الأعلى أولاً')) return; return doPrint(PrintDocs.receptisse(d, stag));
     case 'attestationInscription': if (need(stag, 'اختر متربصاً أولاً')) return; return doPrint(PrintDocs.attestationInscription(d, stag));
     case 'ficheStagiaire': if (need(stag, 'اختر متربصاً أولاً')) return; return doPrint(PrintDocs.ficheStagiaire(d, stag));
@@ -1292,16 +1329,21 @@ function printLinked(form) {
     case 'releveParcours': if (need(stag, 'اختر متربصاً أولاً')) return; return doPrint(PrintDocs.releveParcours(d, stag));
     case 'certificatReussite': if (need(stag, 'اختر متربصاً أولاً')) return; return doPrint(PrintDocs.certificatReussite(d, stag, sem));
     case 'ouvertureSection': if (need(sec, 'اختر فرعاً أولاً')) return; return doPrint(PrintDocs.ouvertureSection(d, sec));
-    case 'presenceExamen': return doPrint(PrintDocs.presenceExamen(d, docState.sectionId || undefined));
+    case 'convocation': if (need(stag, 'اختر متربصاً أو مترشحاً أولاً')) return; return doPrint(PrintDocs.convocation(d, stag, '', form));
+    case 'pvOrientation': return doPrint(PrintDocs.pvOrientation(d, form));
+    case 'programmesDisponibles': return doPrint(PrintDocs.programmesDisponibles(d, form));
+    case 'presenceExamen': return doPrint(PrintDocs.presenceExamen(d, sec ? sec.id : undefined, form));
     case 'ficheFormateur': if (need(ens, 'اختر مكوّناً أولاً')) return; return doPrint(PrintDocs.ficheFormateur(d, ens));
     case 'emploiIndividuel': if (need(ens, 'اختر مكوّناً أولاً')) return; return doPrint(PrintDocs.emploiIndividuel(d, ens));
     case 'cardax': if (need(ens, 'اختر مكوّناً أولاً')) return; return doPrint(PrintDocs.cardax(d, ens));
+    case 'installationPrint': if (need(ens, 'اختر مكوّناً أولاً')) return; return doPrint(PrintDocs.installationPrint(d, ens, form));
+    case 'stageStartPrint': if (need(sec, 'اختر فرعاً أولاً')) return; return doPrint(PrintDocs.stageStartPrint(d, sec, form));
     case 'volumeHoraire': return doPrint(PrintDocs.volumeHoraire(d));
-    case 'emploiGeneral': return doPrint(PrintDocs.emploiGeneral(d));
+    case 'emploiGeneral': return doPrint(PrintDocs.emploiGeneral(d, form));
     case 'salles': return doPrint(PrintDocs.salles(d));
     case 'planVisites': return doPrint(PrintDocs.planVisites(d));
     case 'noteVisite': {
-      const v = DB.visites[0];
+      const v = (ens && DB.visites.find(x => x.formateurId === ens.id)) || DB.visites.find(x => x.demo) || DB.visites[0];
       if (need(v, 'لا زيارات مسجلة — اطبع مذكرة زيارة من صفحة الزيارات بعد تسجيلها')) return;
       return doPrint(PrintDocs.noteVisite(d, v));
     }
@@ -1309,27 +1351,30 @@ function printLinked(form) {
     case 'suiviPrint': return doPrint(PrintDocs.suiviPrint(d));
     case 'programmesFormels': return doPrint(PrintDocs.programmesFormels(d));
     case 'equipementsPrint': return doPrint(PrintDocs.equipementsPrint(d));
-    case 'maintenancePrint': return doPrint(PrintDocs.maintenancePrint(d));
+    case 'maintenancePrint': return doPrint(PrintDocs.maintenancePrint(d, form));
     case 'certificatConformite': return doPrint(PrintDocs.certificatConformite(d));
-    case 'formulaireEvaluation': return doPrint(PrintDocs.formulaireEvaluation(d, '', docState.sectionId || undefined, sem));
-    case 'pvDeliberation': if (need(sec, 'اختر فرعاً أولاً')) return; return doPrint(PrintDocs.pvDeliberation(d, sec.id, sem));
-    case 'pvRattrapage': return doPrint(PrintDocs.pvRattrapage(d));
-    case 'controleContinu': return doPrint(PrintDocs.controleContinu(d, docState.sectionId || undefined, sem));
+    case 'formulaireEvaluation': return doPrint(PrintDocs.formulaireEvaluation(d, '', sec ? sec.id : undefined, sem, form));
+    case 'pvDeliberation': if (need(sec, 'اختر فرعاً أولاً')) return; return doPrint(PrintDocs.pvDeliberation(d, sec.id, sem, form));
+    case 'pvRattrapage': return doPrint(PrintDocs.pvRattrapage(d, form));
+    case 'controleContinu': return doPrint(PrintDocs.controleContinu(d, sec ? sec.id : undefined, sem));
     case 'memoiresPrint': return doPrint(PrintDocs.memoiresPrint(d));
     case 'memoireCard': {
-      const m = DB.memoires.find(x => x.stagiaireId === docState.stagiaireId) || DB.memoires[0];
+      const m = (stag && DB.memoires.find(x => x.stagiaireId === stag.id)) || DB.memoires.find(x => x.demo) || DB.memoires[0];
       if (need(m, 'لا مذكرات مسجلة بعد')) return;
-      return doPrint(PrintDocs.memoireCard(d, m));
+      return doPrint(PrintDocs.memoireCard(d, m, form));
     }
-    case 'graphiqueSection': return doPrint(PrintDocs.graphiqueSection(d, docState.sectionId || undefined, sem));
-    case 'indicateurs': return doPrint(PrintDocs.indicateurs(d));
+    case 'graphiqueSection': return doPrint(PrintDocs.graphiqueSection(d, sec ? sec.id : undefined, sem));
+    case 'indicateurs': return doPrint(PrintDocs.indicateurs(d, form));
     case 'effectifs': return doPrint(PrintDocs.effectifs(d));
     case 'decisionPrint': {
-      const dec = DB.decisions[0];
+      const DEC_TYPE = { 'D-22': 'تحويل', 'D-23': 'إدماج بعد التحويل', 'D-24': 'إعادة إدماج', 'D-25': 'فصل', 'D-26': 'تأجيل التكوين' };
+      const wanted = DEC_TYPE[form.code];
+      const dec = (stag && DB.decisions.find(x => x.stagiaireId === stag.id && (!wanted || x.type === wanted)))
+        || DB.decisions.find(x => !wanted || x.type === wanted) || DB.decisions[0];
       if (need(dec, 'لا مقررات مسجلة — اطبع المقرر من صفحة المقررات الإدارية')) return;
-      return doPrint(PrintDocs.decisionPrint(d, dec));
+      return doPrint(PrintDocs.decisionPrint(d, dec, form));
     }
-    default: return doPrint(PrintDocs.blank(d, form));
+    default: return doPrint(PrintDocs.blank(d, form, ctx));
   }
 }
 
@@ -1361,8 +1406,8 @@ function settingsHTML() {
         <div id="backupList" style="margin-top:12px"><span class="muted small">جارٍ تحميل النسخ المدوّرة…</span></div>
         <p class="small muted" style="margin-top:10px">محتويات القاعدة الحالية: ${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(' — ')}</p></div>
       <div class="card"><h3>بيانات تجريبية ومنطقة الخطر</h3>
-        <p><button class="btn" id="demoBtn2" type="button">تحميل بيانات تجريبية (3 مكونين، فرعان، 10 متربصين، نقاط…)</button></p>
-        <p class="muted small">البيانات التجريبية موسومة في ملاحظاتها بأنها مثال — احذفها أو امسح كل شيء قبل الاستعمال الحقيقي.</p>
+        <p><button class="btn" id="demoBtn2" type="button">تحميل بيانات تجريبية شاملة (3 مكونون، 3 فروع، 16 متربصاً/مترشحاً، تقييمات، مداولات، مذكرات، زيارات، حضور، تجهيزات…)</button></p>
+        <p class="muted small">كل سجل تجريبي موسوم داخلياً بـ <code>demo:true</code> وملاحظاته «مثال». إعادة التحميل تستبدل سجلات المثال السابقة فقط دون المساس بالسجلات الحقيقية. في هذا الوضع تُطبع جميع الوثائق D-01…D-63 بأمثلة للتدليل على المعنى فقط — ليست وثائق رسمية.</p>
         <p><button class="btn btn-danger" id="resetBtn" type="button">مسح كل السجلات (إعادة تهيئة)</button></p>
         <p class="muted small">يبقي الإعدادات والبرنامج السنوي الـ215 يوماً، ويحذف كل المتربصين والمكونين والتقييمات… لا يمكن التراجع إلا من النسخة الاحتياطية السابقة.</p></div>
     </div></div>`;
@@ -1515,8 +1560,8 @@ function bindSettings() {
   });
 }
 async function loadDemo() {
-  if (!confirm('تحميل بيانات تجريبية (ستضاف إلى البيانات الحالية)؟')) return;
-  try { await api('/api/demo', { method: 'POST', body: '{}' }); await loadState(); toast('تم تحميل البيانات التجريبية', 'ok'); route(false); }
+  if (!confirm('تحميل بيانات تجريبية شاملة؟\nستُستبدل سجلات المثال السابقة (الموسومة demo) وتُضاف أمثلة جديدة، دون المساس بالسجلات الحقيقية.\nتُطبع جميع الوثائق بأمثلة للتدليل على المعنى فقط.')) return;
+  try { await api('/api/demo', { method: 'POST', body: '{}' }); await loadState(); toast('تم تحميل البيانات التجريبية — جميع الوثائق تُطبع بأمثلة توضيحية', 'ok'); route(false); }
   catch (e) { toast(e.message, 'err'); }
 }
 
@@ -1591,8 +1636,10 @@ document.addEventListener('click', async e => {
     else if (k === 'certificatConformite') doPrint(PrintDocs.certificatConformite(DB));
     return;
   }
+  const dEmpty = e.target.closest('[data-doc-empty]');
+  if (dEmpty) { const f = CAT.forms.find(x => x.code === dEmpty.dataset.docEmpty); if (f) doPrint(PrintDocs.blank(DB, f, null, true)); return; }
   const dBlank = e.target.closest('[data-doc-blank]');
-  if (dBlank) { const f = CAT.forms.find(x => x.code === dBlank.dataset.docBlank); doPrint(PrintDocs.blank(DB, f)); return; }
+  if (dBlank) { const f = CAT.forms.find(x => x.code === dBlank.dataset.docBlank); if (f) doPrint(PrintDocs.blank(DB, f, docCtx())); return; }
   const dPrint = e.target.closest('[data-doc-print]');
   if (dPrint) { const f = CAT.forms.find(x => x.code === dPrint.dataset.docPrint); printLinked(f); return; }
   const dGroup = e.target.closest('[data-doc-group]');

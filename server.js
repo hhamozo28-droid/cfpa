@@ -715,38 +715,280 @@ function applyDecisionSync(dec) {
   if (map[dec.type]) { stag.statut = map[dec.type]; stag.updatedAt = now(); }
 }
 
+/* بيانات تجريبية شاملة: تغطي كل المجموعات وتُظهر جميع الوثائق D-01…D-63
+ * معبأة بأمثلة للتدليل على المعنى فقط. كل سجل موسوم بـ demo:true، وإعادة تحميل
+ * البيانات التجريبية تستبدل سجلات المثال السابقة فقط دون المساس بالسجلات الحقيقية. */
 function demoData() {
-  const d = [];
-  const F = (nom, prenom, specialite, type) => ({ id: crypto.randomUUID(), nom, prenom, specialite, type, matricule: '', grade: 'أستاذ تكوين مهني', dateRecrutement: '2020-09-01', telephone: '', email: '', chargeCible: 27, dossier: {}, createdAt: now(), updatedAt: now() });
-  const f1 = F('بن عمر', 'خديجة', 'إعلام آلي', 'دائم'); const f2 = F('حمداني', 'يوسف', 'كهرباء', 'دائم'); const f3 = F('مرابط', 'سارة', 'إعلام آلي', 'متعاقد');
+  const ts = now();
+  const mk = o => ({ id: crypto.randomUUID(), createdAt: ts, updatedAt: ts, demo: true, ...o });
+  for (const c of COLLECTIONS) db[c] = (db[c] || []).filter(x => !(x && x.demo === true));
+  const check = (items, missing = []) => Object.fromEntries(items.map(k => [k, !missing.includes(k)]));
+  const ENS_PERM = ['بطاقة معلومات', 'مقرر التعيين', 'محضر التنصيب', 'مقرر التثبيت', 'شهادة التأهيل', 'الجدول الزمني الفردي', 'مذكرة زيارة المفتش', 'مذكرة زيارة النائب', 'شهادات التربصات', 'الشهادات المرضية', 'كشف الحضور السنوي', 'الإعذارات والاستفسارات'];
+  const ENS_CONT = ['بطاقة معلومات', 'عقد الالتزام (تدريس إضافي)', 'شهادة التأهيل', 'الجدول الزمني الفردي', 'مذكرة زيارة النائب', 'الشهادات المرضية', 'كشف الحضور السنوي'];
+  const STAG_ADMIN = ['شهادة ميلاد', 'شهادة شخصية/عائلية (الحالة المدنية)', 'بطاقة الحالة الصحية', 'شهادة مدرسية', 'شهادات مرضية', 'إعذارات'];
+  const STAG_TECH = ['شهادة التسجيل', 'الشهادة المدرسية', 'بطاقات التقييم', 'كشف النقاط', 'شهادة التأهيل', 'المقررات المختلفة'];
+
+  /* 1) المكوّنون */
+  const f1 = mk({ nom: 'بن عمر', prenom: 'خديجة', specialite: 'إعلام آلي', type: 'دائم', matricule: 'DEMO-ENS-01', grade: 'أستاذ تكوين مهني — رتبة 1', dateRecrutement: '2018-09-01', telephone: '0661000201', email: 'k.benamar@demo.cfpa.dz', chargeCible: 27, dossier: check(ENS_PERM, ['مذكرة زيارة المفتش']) });
+  const f2 = mk({ nom: 'حمداني', prenom: 'يوسف', specialite: 'كهرباء صناعية', type: 'دائم', matricule: 'DEMO-ENS-02', grade: 'أستاذ تكوين مهني — رتبة 2', dateRecrutement: '2016-09-01', telephone: '0661000202', email: 'y.hamdani@demo.cfpa.dz', chargeCible: 27, dossier: check(ENS_PERM) });
+  const f3 = mk({ nom: 'مرابط', prenom: 'سارة', specialite: 'إعلام آلي', type: 'متعاقد', matricule: 'DEMO-ENS-03', grade: 'أستاذ متعاقد', dateRecrutement: '2022-09-15', telephone: '0661000203', email: 's.merabet@demo.cfpa.dz', chargeCible: 27, dossier: check(ENS_CONT, ['الشهادات المرضية']) });
   db.formateurs.push(f1, f2, f3);
-  const s1 = { id: crypto.randomUUID(), code: 'FR-INF-01', specialite: 'إعلام آلي — تطوير برمجيات', niveau: 'المستوى الثالث', mode: 'إقامي', tuteurId: f1.id, salle: 'قاعة 12', dateDebut: '2026-09-20', dateFin: '2027-06-30', capaciteMax: 30, createdAt: now(), updatedAt: now() };
-  const s2 = { id: crypto.randomUUID(), code: 'FR-ELE-01', specialite: 'كهرباء صناعية', niveau: 'المستوى الثاني', mode: 'إقامي', tuteurId: f2.id, salle: 'ورشة الكهرباء', dateDebut: '2026-09-20', dateFin: '2027-06-30', capaciteMax: 25, createdAt: now(), updatedAt: now() };
-  db.sections.push(s1, s2);
-  const noms = [['أحمد', 'زروقي'], ['مريم', 'بلقاسم'], ['ياسين', 'حداد'], ['فاطمة', 'بوقرة'], ['سفيان', 'عمراني'], ['نور الهدى', 'سعدي'], ['محمد أمين', 'رحماني'], ['أمينة', 'شريف'], ['إسلام', 'قادري'], ['خولة', 'منصوري']];
-  noms.forEach((n, i) => {
-    const sec = i < 6 ? s1 : s2;
-    db.stagiaires.push({
-      id: crypto.randomUUID(), numeroInscription: '2026-' + String(i + 1).padStart(3, '0'),
-      nom: n[1], prenom: n[0], sexe: i % 2 ? 'أنثى' : 'ذكر', dateNaissance: '2008-03-14', lieuNaissance: 'بسكرة',
-      wilaya: 'بسكرة', adresse: 'حي تجريبي — بيانات مثال', telephone: '066100010' + i,
-      niveauScolaire: 'سنة ثالثة ثانوي', dernierEtablissement: 'ثانوية التجريب',
-      specialiteSouhaitee: sec.specialite, cycle: 'سبتمبر', statut: 'في التكوين',
-      sectionId: sec.id, handicap: 'لا', dossierAdmin: {}, dossierTech: {},
-      createdAt: now(), updatedAt: now()
+
+  /* 2) برامج التخصصات (لأجل قائمة البرامج D-36 ومستهدف التخصص) */
+  const p1 = mk({ specialite: 'إعلام آلي — تطوير برمجيات', codeSpecialite: 'DEMO-INF-03', niveau: 'المستوى الثالث', dureeMois: 24, contenu: 'الخوارزميات (معامل 2، 120 سا) — قواعد البيانات (معامل 2، 100 سا) — أنظمة الاستغلال (معامل 1، 80 سا) — تربص تطبيقي 4 أسابيع.', notes: 'مثال توضيحي — برنامج تجريبي' });
+  const p2 = mk({ specialite: 'كهرباء صناعية', codeSpecialite: 'DEMO-ELE-02', niveau: 'المستوى الثاني', dureeMois: 24, contenu: 'تركيبات كهربائية (معامل 2، 140 سا) — صيانة صناعية (معامل 2، 100 سا) — تربص تطبيقي 4 أسابيع.', notes: 'مثال توضيحي — برنامج تجريبي' });
+  const p3 = mk({ specialite: 'إعلام آلي — هندسة البرمجيات وقواعد البيانات', codeSpecialite: 'DEMO-INF-05', niveau: 'المستوى الخامس', dureeMois: 30, contenu: 'هندسة البرمجيات (معامل 3، 120 سا) — قواعد البيانات المتقدمة (معامل 3، 100 سا) — مذكرة نهاية التكوين.', notes: 'مثال توضيحي — برنامج تجريبي' });
+  db.specialtyPrograms.push(p1, p2, p3);
+
+  /* 3) الفروع */
+  const s1 = mk({ code: 'DEMO-INF-01', specialite: 'إعلام آلي — تطوير برمجيات', niveau: 'المستوى الثالث', mode: 'إقامي', tuteurId: f1.id, salle: 'قاعة الإعلام الآلي 1', dateDebut: '2026-09-20', dateFin: '2027-06-30', capaciteMax: 30, programId: p1.id });
+  const s2 = mk({ code: 'DEMO-ELE-01', specialite: 'كهرباء صناعية', niveau: 'المستوى الثاني', mode: 'إقامي', tuteurId: f2.id, salle: 'ورشة الكهرباء', dateDebut: '2026-09-20', dateFin: '2027-06-30', capaciteMax: 25, programId: p2.id });
+  const s3 = mk({ code: 'DEMO-INF-05', specialite: 'إعلام آلي — هندسة البرمجيات وقواعد البيانات', niveau: 'المستوى الخامس', mode: 'إقامي', tuteurId: f3.id, salle: 'قاعة الإعلام الآلي 2', dateDebut: '2026-09-20', dateFin: '2027-06-30', capaciteMax: 20, programId: p3.id });
+  db.sections.push(s1, s2, s3);
+
+  /* 4) المتربصون: 13 في التكوين (فرعان مستوى 3/2 + فرع مستوى 5) + 3 مترشحون للتوجيه */
+  const noms = [['أحمد', 'زروقي'], ['مريم', 'بلقاسم'], ['ياسين', 'حداد'], ['فاطمة', 'بوقرة'], ['سفيان', 'عمراني'], ['نور الهدى', 'سعدي'], ['محمد أمين', 'رحماني'], ['أمينة', 'شريف'], ['إسلام', 'قادري'], ['خولة', 'منصوري'], ['عبد الرحمان', 'لعموري'], ['سلمى', 'بوزيد'], ['يوسف', 'بن ناصر'], ['هدى', 'زيدان'], ['رامي', 'عيساوي'], ['ليندة', 'مرزوق']];
+  const lieux = ['بسكرة', 'سيدي عامر', 'أولاد جلال', 'طولقة', 'بريكة', 'باتنة', 'بسكرة', 'سيدي عامر', 'أولاد جلال', 'طولقة', 'بسكرة', 'باتنة', 'سيدي عامر', 'بسكرة', 'طولقة', 'أولاد جلال'];
+  const dates = ['2008-01-12', '2007-11-03', '2008-05-27', '2007-09-19', '2008-02-08', '2008-07-21', '2007-12-30', '2008-04-15', '2007-10-06', '2008-06-02', '2005-03-11', '2005-08-24', '2004-12-17', '2008-03-09', '2008-02-22', '2008-01-30'];
+  const mkStag = (i, o) => mk({
+    numeroInscription: 'DEMO-' + String(i + 1).padStart(3, '0'),
+    nom: noms[i][1], prenom: noms[i][0], sexe: i % 2 ? 'أنثى' : 'ذكر',
+    dateNaissance: dates[i], lieuNaissance: lieux[i], wilaya: 'بسكرة',
+    adresse: 'حي النصر — ' + lieux[i] + ' (مثال)', telephone: '0661000' + String(101 + i),
+    niveauScolaire: 'السنة الثالثة ثانوي', dernierEtablissement: 'ثانوية ' + lieux[i] + ' (مثال)',
+    cycle: 'سبتمبر', statut: 'في التكوين', handicap: 'لا', etranger: 'لا',
+    dossierAdmin: check(STAG_ADMIN), dossierTech: check(STAG_TECH), ...o
+  });
+  const stagList = [];
+  for (let i = 0; i < 13; i++) {
+    const sec = i < 6 ? s1 : i < 10 ? s2 : s3;
+    const st = mkStag(i, {
+      specialiteSouhaitee: sec.specialite, sectionId: sec.id,
+      handicap: i === 4 ? 'نعم' : 'لا', etranger: i === 9 ? 'نعم' : 'لا',
+      dossierAdmin: check(STAG_ADMIN, i === 6 ? ['شهادات مرضية'] : i === 9 ? ['إعذارات'] : []),
+      dossierTech: check(STAG_TECH, i === 7 ? ['شهادة التأهيل'] : i === 12 ? ['المقررات المختلفة'] : [])
+    });
+    stagList.push(st); db.stagiaires.push(st);
+  }
+  const candSpecs = ['إعلام آلي — تطوير برمجيات', 'كهرباء صناعية', 'إعلام آلي — تطوير برمجيات'];
+  const candMoy = [15.25, 13.5, 11.75];
+  const candAvis = ['لائق', 'لائق', 'قيد الفحص'];
+  for (let k = 0; k < 3; k++) {
+    const i = 13 + k;
+    const st = mkStag(i, {
+      specialiteSouhaitee: candSpecs[k], sectionId: '', statut: 'مترشح',
+      moyenneOrientation: candMoy[k], rangOrientation: k + 1, avisMedical: candAvis[k],
+      niveauVise: 'المستوى الثالث',
+      dossierAdmin: check(STAG_ADMIN, k === 2 ? ['إعذارات'] : []), dossierTech: check(STAG_TECH)
+    });
+    stagList.push(st); db.stagiaires.push(st);
+  }
+
+  /* 5) التقييمات: السداسيان 1 و2 لكل الفروع + نقاط استدراك لبعض المواد */
+  const pushEval = (st, sec, ens, matiere, coef, semestre, m1, m2, examen, rattrapage, appreciation) => {
+    const e = mk({ stagiaireId: st.id, sectionId: sec.id, enseignantId: ens.id, matiere, coefficient: coef, semestre, m1, m2, examen, rattrapage, appreciation });
+    computeEvaluation(e, db.settings); db.evaluations.push(e); return e;
+  };
+  const base = [15, 13, 12, 14, 9, 11, 13, 8, 10, 12, 14, 12, 13];
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const sc = (i, j, k, off) => clamp(base[i] + off + ((i + j * 2 + k * 3) % 3) - 1, 3, 18);
+  const appr = (v) => v >= 14 ? 'مستوى جيد' : v >= 10 ? 'مستوى مقبول' : 'يحتاج إلى متابعة';
+  const mats = [
+    { sec: s1, items: [['الخوارزميات', f1, 2], ['قواعد البيانات', f3, 2], ['أنظمة الاستغلال', f1, 1]] },
+    { sec: s2, items: [['تركيبات كهربائية', f2, 2], ['صيانة صناعية', f2, 2]] },
+    { sec: s3, items: [['هندسة البرمجيات', f3, 3], ['قواعد البيانات المتقدمة', f1, 3]] }
+  ];
+  const sems = ['السداسي 1', 'السداسي 2'];
+  mats.forEach(({ sec, items }) => {
+    const sts = stagList.filter(x => x.sectionId === sec.id);
+    sts.forEach(st => {
+      const i = stagList.indexOf(st);
+      items.forEach(([mat, ens, coef], j) => {
+        sems.forEach((sem, k) => {
+          const m1 = sc(i, j, k, 0), m2 = sc(i, j, k, 1), ex = sc(i, j, k, 0);
+          let rat = null;
+          if (sem === 'السداسي 1' && ((i === 4 && j === 0) || (i === 7 && j === 0) || (i === 8 && j === 1))) rat = 24 + (i % 3) * 2;
+          if (sem === 'السداسي 2' && i === 2 && j === 1) rat = 30;
+          pushEval(st, sec, ens, mat, coef, sem, m1, m2, ex, rat, appr(Math.round((m1 + m2 + ex) / 3)));
+        });
+      });
     });
   });
-  const mats = [['الخوارزميات', f1], ['قواعد البيانات', f3], ['أنظمة الاستغلال', f1]];
-  db.stagiaires.filter(s => s.sectionId === s1.id).forEach(st => {
-    mats.forEach(([m, f], j) => {
-      const e = { id: crypto.randomUUID(), stagiaireId: st.id, sectionId: s1.id, enseignantId: f.id, matiere: m, coefficient: j === 0 ? 2 : 1, semestre: 'السداسي 1', m1: 10 + (st.nom.length + j) % 8, m2: 11 + (st.prenom.length + j) % 7, examen: 12 + j % 5, rattrapage: null, appreciation: '', createdAt: now(), updatedAt: now() };
-      computeEvaluation(e, db.settings); db.evaluations.push(e);
+
+  /* 6) المداولات: قرار لكل متربص في كل سداسي حسب معدله المرجح */
+  const semAvg = (st, sem) => {
+    const evs = db.evaluations.filter(e => e.stagiaireId === st.id && e.semestre === sem && e.moyFinale != null);
+    const den = evs.reduce((a, e) => a + (Number(e.coefficient) || 1), 0);
+    return den ? evs.reduce((a, e) => a + (Number(e.moyFinale) * (Number(e.coefficient) || 1)), 0) / den : null;
+  };
+  stagList.slice(0, 13).forEach(st => {
+    sems.forEach(sem => {
+      const avg = semAvg(st, sem);
+      let decision = avg == null ? 'مستدرك' : avg >= 10 ? 'ناجح' : avg >= 8 ? 'مستدرك' : 'راسب';
+      if (st === stagList[8] && sem === 'السداسي 2') decision = 'مفصول';
+      if (st === stagList[9] && sem === 'السداسي 2') decision = 'مفصول';
+      const notes = decision === 'ناجح' ? 'ينتقل إلى السداسي الموالي' : decision === 'مستدرك' ? 'معني بالاستدراك' : decision === 'راسب' ? 'إعادة السنة' : 'فصل إداري (مثال)';
+      db.deliberations.push(mk({ stagiaireId: st.id, sectionId: st.sectionId, semestre: sem, annee: db.settings.annee, moyenne: round2(avg), decision, notes, date: sem === 'السداسي 1' ? '2027-01-28' : '2027-06-24' }));
     });
   });
-  db.visites.push({ id: crypto.randomUUID(), formateurId: f1.id, sectionId: s1.id, date: '2026-11-10', type: 'مخطط لها', visiteur: 'النائب التقني والبيداغوجي', note: 14, appreciation: 'درس منظم، تفاعل جيد للمتربصين مع الأعمال التطبيقية.', recommandations: 'تعزيز العمل الثنائي في الورشة ومراقبة توقيت التمارين.', createdAt: now(), updatedAt: now() });
-  db.seances.push({ id: crypto.randomUUID(), formateurId: f2.id, sectionId: s2.id, matiere: 'تركيبات كهربائية', jour: 'الأحد', heureDebut: '08:00', heureFin: '12:00', duree: 4, salle: 'ورشة الكهرباء', semestre: 'السداسي 1', typeSeance: 'عادية', createdAt: now(), updatedAt: now() });
-  db.equipements.push({ id: crypto.randomUUID(), code: 'EQ-001', designation: 'حاسوب مكتبي للورشة (مثال)', specialite: 'إعلام آلي', fournisseur: 'ممول تجريبي', dateReception: '2025-01-15', etat: 'مثبت', lieuInstallation: 'قاعة 12', sectionId: s1.id, notes: 'بيانات تجريبية — احذفها قبل الاستعمال الحقيقي', createdAt: now(), updatedAt: now() });
-  db.suivi.push({ id: crypto.randomUUID(), sectionId: s1.id, enseignantId: f1.id, matiere: 'الخوارزميات', semestre: 'السداسي 1', seancesPrevues: 48, seancesRealisees: 42, exercicesPrevus: 20, exercicesRealises: 17, absencesEnseignant: 1, materiel: 'متوفر', notes: '', createdAt: now(), updatedAt: now() });
+
+  /* 7) المقررات الإدارية: مثال لكل نوع (D-22..D-26) */
+  const decs = [
+    { st: stagList[9], type: 'تحويل', date: '2026-11-12', reference: 'مثال-2026/01', destination: 'مركز التكوين المهني والتمهين — بريكة (فرع كهرباء صناعية - مثال)', motif: 'تحويل بطلب من المعنية لأسباب عائلية (مثال)' },
+    { st: stagList[5], type: 'تأجيل التكوين', date: '2026-12-03', reference: 'مثال-2026/02', destination: '', motif: 'تأجيل التكوين إلى دورة سبتمبر 2027 لأسباب صحية (مثال)' },
+    { st: stagList[8], type: 'فصل', date: '2027-01-15', reference: 'مثال-2027/03', destination: '', motif: 'الفصل بسبب الغياب المتكرر غير المبرر (مثال)' },
+    { st: stagList[7], type: 'إعادة إدماج', date: '2027-02-01', reference: 'مثال-2027/04', destination: '', motif: 'إعادة إدماج بعد انقطاع مؤقت (مثال)' },
+    { st: stagList[12], type: 'إدماج بعد التحويل', date: '2026-10-20', reference: 'مثال-2026/05', destination: 'فرع DEMO-INF-05 — إعلام آلي وهندسة البرمجيات', motif: 'إدماج بعد التحويل من مركز تكوين آخر (مثال)' }
+  ];
+  decs.forEach(o => {
+    const dec = mk({ stagiaireId: o.st.id, type: o.type, date: o.date, reference: o.reference, destination: o.destination, autorite: 'مدير المركز', motif: o.motif });
+    db.decisions.push(dec); applyDecisionSync(dec);
+  });
+
+  /* 8) مذكرات المستوى الخامس (D-56..D-58) */
+  const memos = [
+    { st: stagList[10], sujet: 'تطوير تطبيق ويب لتسيير مخزون مؤسسة صغيرة (مثال)', dateSoutenance: '2027-06-17', scores: { formeUtilisation: 1, formePolice: 1, formeTermes: 1.5, formeDocs: 1.25, fondChoix: 3, fondClarite: 2.75, fondErreurs: 2.5, fondEnrichissement: 2.75, fondNormes: 3, presExpression: 4, presSupports: 3.5, presTermes: 4, presPlan: 3.5, questSituation: 11, questReponses: 11 } },
+    { st: stagList[11], sujet: 'قاعدة بيانات لتسيير مكتبة المركز (مثال)', dateSoutenance: '2027-06-18', scores: { formeUtilisation: 1, formePolice: 1, formeTermes: 1.25, formeDocs: 1.25, fondChoix: 2.75, fondClarite: 2.5, fondErreurs: 2.5, fondEnrichissement: 2.5, fondNormes: 2.75, presExpression: 3.5, presSupports: 3.5, presTermes: 3.5, presPlan: 3.5, questSituation: 10.5, questReponses: 10.5 } },
+    { st: stagList[12], sujet: 'أتمتة تقارير المتابعة البيداغوجية (مثال)', dateSoutenance: '2027-06-19', scores: { formeUtilisation: 0.75, formePolice: 1, formeTermes: 1.25, formeDocs: 1, fondChoix: 2.5, fondClarite: 2.5, fondErreurs: 2.25, fondEnrichissement: 2.5, fondNormes: 2.5, presExpression: 3.5, presSupports: 3, presTermes: 3.5, presPlan: 3, questSituation: 10, questReponses: 10 } }
+  ];
+  memos.forEach(m => {
+    const rec = mk({ stagiaireId: m.st.id, sujet: m.sujet, dateSoutenance: m.dateSoutenance, session: 'جوان 2027', encadreur: 'بن عمر خديجة', correcteur: 'مرابط سارة', ...m.scores });
+    computeMemoire(rec); db.memoires.push(rec);
+  });
+
+  /* 9) الزيارات البيداغوجية (زيارتان لكل أستاذ في سداسيين) */
+  const visites = [
+    [f1, s1, '2026-11-10', 'مخطط لها', 14, 'درس منظم، تفاعل جيد للمتربصين مع الأعمال التطبيقية.', 'تعزيز العمل الثنائي في الورشة ومراقبة توقيت التمارين.'],
+    [f2, s2, '2026-12-08', 'مخطط لها', 13.5, 'تطبيق جيد للتمارين، التحكم في تنظيم الورشة.', 'تقليص الوقت المخصص للشرح النظري لصالح التطبيق.'],
+    [f3, s3, '2027-01-19', 'مخطط لها', 15, 'متابعة فردية ممتازة لمشاريع المذكرات.', 'إرفاق شبكة تقييم المذكرة لكل متربص.'],
+    [f1, s1, '2027-03-16', 'مخطط لها', 15, 'تقدم ملحوظ في إنجاز البرنامج واستعمال الوسائل.', 'مواصلة توثيق الأعمال التطبيقية في الدفتر اليومي.'],
+    [f2, s2, '2027-04-06', 'مخطط لها', 14.25, 'احترام التوقيت وتنظيم الورشة.', 'تحديث قائمة التجهيزات المعطلة.'],
+    [f3, s3, '2027-05-11', 'مخطط لها', 16, 'عرض ومناقشة المذكرات في مستوى جيد.', 'برمجة حصص دعم إضافية قبل المناقشة.']
+  ];
+  visites.forEach(([f, sec, date, type, note, appreciation, recommandations]) => {
+    db.visites.push(mk({ formateurId: f.id, sectionId: sec.id, date, type, visiteur: 'النائب التقني والبيداغوجي', note, appreciation, recommandations }));
+  });
+
+  /* 10) الحصص والجدول الزمني (أيام الأسبوع كاملة + حصص إضافية لـ D-40) */
+  const addSeance = (f, sec, matiere, jour, h1, h2, salle, type = 'عادية', semestre = 'السداسي 1') => {
+    const [a1, b1] = h1.split(':').map(Number), [a2, b2] = h2.split(':').map(Number);
+    const duree = round2((a2 * 60 + b2 - (a1 * 60 + b1)) / 60);
+    db.seances.push(mk({ formateurId: f.id, sectionId: sec.id, matiere, jour, heureDebut: h1, heureFin: h2, duree, salle, semestre, typeSeance: type }));
+  };
+  const S1 = 'السداسي 1';
+  addSeance(f1, s1, 'الخوارزميات', 'السبت', '08:00', '11:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f1, s1, 'أنظمة الاستغلال', 'الأحد', '08:00', '11:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f1, s1, 'الخوارزميات', 'الاثنين', '08:00', '11:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f1, s1, 'أنظمة الاستغلال', 'الثلاثاء', '08:00', '11:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f1, s3, 'قواعد البيانات المتقدمة', 'الأربعاء', '08:00', '11:00', 'قاعة الإعلام الآلي 2', 'عادية', S1);
+  addSeance(f1, s1, 'الخوارزميات', 'الخميس', '08:00', '11:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f1, s3, 'قواعد البيانات المتقدمة', 'الاثنين', '13:00', '16:00', 'قاعة الإعلام الآلي 2', 'عادية', S1);
+  addSeance(f1, s1, 'أنظمة الاستغلال', 'الثلاثاء', '13:00', '16:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f1, s1, 'الخوارزميات', 'السبت', '11:00', '13:00', 'قاعة الإعلام الآلي 1', 'إضافية', S1);
+  addSeance(f2, s2, 'تركيبات كهربائية', 'السبت', '08:00', '12:00', 'ورشة الكهرباء', 'عادية', S1);
+  addSeance(f2, s2, 'تركيبات كهربائية', 'الأحد', '08:00', '12:00', 'ورشة الكهرباء', 'عادية', S1);
+  addSeance(f2, s2, 'صيانة صناعية', 'الاثنين', '08:00', '12:00', 'ورشة الكهرباء', 'عادية', S1);
+  addSeance(f2, s2, 'صيانة صناعية', 'الثلاثاء', '08:00', '12:00', 'ورشة الكهرباء', 'عادية', S1);
+  addSeance(f2, s2, 'تركيبات كهربائية', 'الأربعاء', '08:00', '12:00', 'ورشة الكهرباء', 'عادية', S1);
+  addSeance(f2, s2, 'صيانة صناعية', 'الخميس', '08:00', '12:00', 'ورشة الكهرباء', 'عادية', S1);
+  addSeance(f2, s2, 'تركيبات كهربائية', 'الخميس', '13:00', '15:00', 'ورشة الكهرباء', 'إضافية', S1);
+  addSeance(f3, s1, 'قواعد البيانات', 'السبت', '13:00', '16:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f3, s3, 'هندسة البرمجيات', 'الأحد', '13:00', '16:00', 'قاعة الإعلام الآلي 2', 'عادية', S1);
+  addSeance(f3, s1, 'قواعد البيانات', 'الاثنين', '13:00', '16:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f3, s1, 'قواعد البيانات', 'الأربعاء', '13:00', '16:00', 'قاعة الإعلام الآلي 1', 'عادية', S1);
+  addSeance(f3, s3, 'هندسة البرمجيات', 'الخميس', '13:00', '16:00', 'قاعة الإعلام الآلي 2', 'عادية', S1);
+  addSeance(f3, s1, 'قواعد البيانات', 'الأربعاء', '16:00', '18:00', 'قاعة الإعلام الآلي 1', 'إضافية', S1);
+
+  /* 11) سجل الحضور: شبكة شهرية × أسابيع للمكونين (D-13 / D-41) */
+  const months = [['2026-09', 30], ['2026-10', 31], ['2026-11', 30], ['2026-12', 31], ['2027-01', 31], ['2027-02', 28], ['2027-03', 31], ['2027-04', 30], ['2027-05', 31], ['2027-06', 30]];
+  const exc = {
+    [f1.id + '|2026-11-09']: { present: 'مرض', motif: 'شهادة طبية', justifiee: 'نعم' },
+    [f1.id + '|2027-03-23']: { present: 'غياب', motif: 'غياب غير مبرر', justifiee: 'لا' },
+    [f2.id + '|2026-12-16']: { present: 'عطلة', motif: 'عطلة سنوية', justifiee: 'غير معني' },
+    [f2.id + '|2027-02-09']: { present: 'غياب', motif: 'غياب غير مبرر', justifiee: 'لا' },
+    [f2.id + '|2027-04-23']: { present: 'مرض', motif: 'شهادة طبية', justifiee: 'نعم' },
+    [f3.id + '|2026-10-23']: { present: 'عطلة', motif: 'عطلة رسمية', justifiee: 'غير معني' },
+    [f3.id + '|2027-02-02']: { present: 'غياب', motif: 'غياب غير مبرر', justifiee: 'لا' },
+    [f3.id + '|2027-05-16']: { present: 'مرض', motif: 'شهادة طبية', justifiee: 'نعم' }
+  };
+  [f1, f2, f3].forEach(f => {
+    months.forEach(([ym, maxDay]) => {
+      const days = [2, 9, 16, 23].concat(maxDay >= 30 ? [30] : []);
+      days.forEach(day => {
+        const date = ym + '-' + String(day).padStart(2, '0');
+        const ex = exc[f.id + '|' + date] || { present: 'حاضر', motif: '', justifiee: 'غير معني' };
+        db.presences.push(mk({ date, typePersonne: 'مكوّن', formateurId: f.id, stagiaireId: '', present: ex.present, motif: ex.motif, justifiee: ex.justifiee }));
+      });
+    });
+  });
+
+  /* 12) التجهيزات والصيانة (D-34 / D-35 / D-37 / D-62) */
+  const eqDefs = [
+    ['DEMO-EQ-01', 'حاسوب مكتبي للورشة (i5، 8Go) — مثال', 'إعلام آلي', 'ميزانية الدولة (مثال)', '2025-01-15', 'مثبت', 'قاعة الإعلام الآلي 1', s1.id],
+    ['DEMO-EQ-02', 'طابعة ليزر شبكية — مثال', 'إعلام آلي', 'ميزانية الدولة (مثال)', '2025-01-15', 'مثبت', 'قاعة الإعلام الآلي 1', s1.id],
+    ['DEMO-EQ-03', 'لوحة محاكاة التركيبات الكهربائية — مثال', 'كهرباء صناعية', 'ميزانية الولاية (مثال)', '2024-10-03', 'مثبت', 'ورشة الكهرباء', s2.id],
+    ['DEMO-EQ-04', 'مولد كهربائي ثلاثي الطور — مثال', 'كهرباء صناعية', 'هبة / تعاون (مثال)', '2023-05-20', 'معطل', 'ورشة الكهرباء', s2.id],
+    ['DEMO-EQ-05', 'مخبر شبكات مصغّر (خادم + 6 حواسيب) — مثال', 'إعلام آلي', 'ميزانية القطاع (مثال)', '2026-09-01', 'جديد', 'مخزن التجهيزات', s3.id],
+    ['DEMO-EQ-06', 'جهاز عرض (Data Show) — مثال', 'مشترك', 'ميزانية الدولة (مثال)', '2024-02-11', 'مستعمل', 'قاعة المحاضرات', '']
+  ];
+  const eqMap = {};
+  eqDefs.forEach(([code, designation, specialite, fournisseur, dateReception, etat, lieuInstallation, sectionId]) => {
+    const e = mk({ code, designation, specialite, fournisseur, dateReception, etat, lieuInstallation, sectionId, notes: 'مثال توضيحي — بيانات تجريبية' });
+    eqMap[code] = e; db.equipements.push(e);
+  });
+  const mtDefs = [
+    [eqMap['DEMO-EQ-04'], '2027-01-10', 'علاجية', 'استبدال القاطع الكهربائي وإعادة لف المحرك (مثال)', 'ورشة الصيانة — مقاول محلي (مثال)', 18000, 'قيد الإنجاز'],
+    [eqMap['DEMO-EQ-01'], '2026-12-20', 'وقائية', 'تنظيف داخلي وتغيير معجون المعالج (مثال)', 'خلية الإعلام الآلي', 0, 'منجزة'],
+    [eqMap['DEMO-EQ-03'], '2027-02-05', 'وقائية', 'فحص التمديدات والتأريض (مثال)', 'تقني المركز', 2500, 'منجزة'],
+    [eqMap['DEMO-EQ-02'], '2027-03-12', 'علاجية', 'تغيير خرطوشة الحبر ولفة السحب (مثال)', 'مورد معتمد (مثال)', 4200, 'مبرمجة'],
+    [eqMap['DEMO-EQ-06'], '2027-04-02', 'وقائية', 'تنظيف المرشحات وفحص المصباح (مثال)', 'تقني المركز', 1500, 'مبرمجة']
+  ];
+  mtDefs.forEach(([eq, date, type, description, technicien, cout, statut]) => {
+    db.maintenances.push(mk({ equipementId: eq.id, date, type, description, technicien, cout, statut }));
+  });
+
+  /* 13) متابعة تطبيق البرنامج (D-30 / D-32) */
+  const suiviDefs = [
+    [s1, f1, 'الخوارزميات', 'السداسي 1', 48, 44, 20, 18, 1, 'متوفر'],
+    [s1, f3, 'قواعد البيانات', 'السداسي 1', 40, 36, 16, 14, 0, 'متوفر'],
+    [s1, f1, 'أنظمة الاستغلال', 'السداسي 1', 32, 28, 12, 10, 1, 'متوفر'],
+    [s1, f1, 'الخوارزميات', 'السداسي 2', 48, 34, 20, 14, 1, 'متوفر'],
+    [s1, f3, 'قواعد البيانات', 'السداسي 2', 40, 30, 16, 11, 0, 'ناقص'],
+    [s1, f1, 'أنظمة الاستغلال', 'السداسي 2', 32, 22, 12, 8, 2, 'متوفر'],
+    [s2, f2, 'تركيبات كهربائية', 'السداسي 1', 60, 54, 24, 21, 1, 'متوفر'],
+    [s2, f2, 'صيانة صناعية', 'السداسي 1', 40, 35, 16, 13, 0, 'متوفر'],
+    [s2, f2, 'تركيبات كهربائية', 'السداسي 2', 56, 42, 22, 16, 2, 'ناقص'],
+    [s2, f2, 'صيانة صناعية', 'السداسي 2', 40, 26, 16, 9, 2, 'معطل'],
+    [s3, f3, 'هندسة البرمجيات', 'السداسي 1', 45, 42, 18, 16, 0, 'متوفر'],
+    [s3, f1, 'قواعد البيانات المتقدمة', 'السداسي 1', 40, 38, 16, 14, 1, 'متوفر'],
+    [s3, f3, 'هندسة البرمجيات', 'السداسي 2', 40, 30, 16, 11, 1, 'متوفر'],
+    [s3, f1, 'قواعد البيانات المتقدمة', 'السداسي 2', 36, 24, 14, 9, 2, 'معطل']
+  ];
+  suiviDefs.forEach(([sec, f, matiere, semestre, sp, sr, ep, er, abs, materiel]) => {
+    db.suivi.push(mk({ sectionId: sec.id, enseignantId: f.id, matiere, semestre, seancesPrevues: sp, seancesRealisees: sr, exercicesPrevus: ep, exercicesRealises: er, absencesEnseignant: abs, materiel, notes: 'مثال توضيحي — بيانات تجريبية' }));
+  });
+
+  /* 14) قيود أمثلة في السجلات الأربعة عشر (R-01…R-14) */
+  const fullName = s => (s.nom || '') + ' ' + (s.prenom || '');
+  const regRows = [
+    ['R-01', '2027-01-15', 'مثال-R01', fullName(stagList[8]), stagList[8].id, 'فصل تأديبي — مثال', 'الفصل بسبب الغياب المتكرر غير المبرر (مثال)', 'مدير المركز'],
+    ['R-02', '2026-09-25', 'مثال-R02', fullName(stagList[0]), stagList[0].id, 'فتح بطاقة المتربص — مثال', 'بطاقة لكل متربص مسجل (مثال)', 'رئيس المصلحة'],
+    ['R-03', '2027-03-01', 'مثال-R03', fullName(stagList[6]), stagList[6].id, 'تربص تطبيقي في الوسط المهني — مثال', 'متابعة التربص لدى المستخدم (مثال)', 'الأستاذ الوصي'],
+    ['R-04', '2027-02-10', 'مثال-R04', fullName(f1), null, 'ساعات إضافية — مثال', 'تسجيل حصص إضافية (مثال)', 'النائب التقني'],
+    ['R-05', '2026-11-12', 'مثال-R05', fullName(stagList[9]), stagList[9].id, 'مقرر تحويل — مثال', 'تسجيل المقرر الإداري (مثال)', 'رئيس المصلحة'],
+    ['R-06', '2026-11-20', 'مثال-R06', fullName(stagList[1]), stagList[1].id, 'شهادة مدرسية — مثال', 'تسليم شهادة مدرسية (مثال)', 'الأمانة'],
+    ['R-07', '2027-01-19', 'مثال-R07', fullName(f3), null, 'زيارة فجائية — مثال', 'زيارة غير مبرمجة (مثال)', 'النائب التقني'],
+    ['R-08', '2027-05-20', 'مثال-R08', fullName(stagList[10]), stagList[10].id, 'تسجيل مذكرة — مثال', 'إيداع مذكرة المستوى الخامس (مثال)', 'أمين المكتبة'],
+    ['R-09', '2027-01-05', 'مثال-R09', fullName(stagList[13]), stagList[13].id, 'استدعاء مترشح — مثال', 'حضور المقابلة (مثال)', 'مستشار التوجيه'],
+    ['R-10', '2027-06-24', 'مثال-R10', '', null, 'محضر مداولات نهائية — مثال', 'أرشفة المحضر (مثال)', 'رئيس اللجنة'],
+    ['R-11', '2026-12-17', 'مثال-R11', '', null, 'محضر مجلس المكونين — مثال', 'متابعة تنفيذ التوصيات (مثال)', 'النائب التقني'],
+    ['R-12', '2026-10-15', 'مثال-R12', '', null, 'محضر مجلس التوجيه — مثال', 'المصادقة على البرنامج السنوي (مثال)', 'المدير'],
+    ['R-13', '2027-04-15', 'مثال-R13', '', null, 'محضر لقاء بيداغوجي — مثال', 'تقييم السداسي الثاني (مثال)', 'النائب التقني'],
+    ['R-14', '2027-06-24', 'مثال-R14', '', null, 'محضر تقييم سداسي — مثال', 'تسجيل محضر المداولات (مثال)', 'رئيس اللجنة']
+  ];
+  regRows.forEach(([registreCode, date, reference, personne, stagiaireId, objet, decision, signePar]) => {
+    db.registreEntries.push(mk({ registreCode, date, reference, personne, stagiaireId: stagiaireId || '', objet, decision, signePar, notes: 'مثال توضيحي — بيانات تجريبية' }));
+  });
 }
 
 function sendJson(res, code, obj) {
